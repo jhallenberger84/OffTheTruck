@@ -59,16 +59,16 @@ export default async function BlackFridayToolDeals() {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-safety-400">Black Friday 2026, prices updated live</p>
         <h1 className="mt-1 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">Black Friday tool deals for mechanics</h1>
         <p className="mt-3 max-w-3xl">
-          Black Friday is Friday, November 27, 2026, and Cyber Monday is November 30, but retailers are already running sales. This page lists the {f.total} tool deals we track right now, prices last checked {lastChecked}, pulled from the retailer&apos;s own product page. Time-limited deals are at the top with their end time, then the deals we can put next to a real tool-truck price ({truckPairs.length} today, {onlineCheaper} cheaper online), then the biggest discounts. Every card links to the page the price came from.
+          Black Friday is Friday, November 27, 2026, and Cyber Monday is November 30, but retailers are already running sales. This page lists the {f.total} tool deals we track right now, prices last checked {lastChecked}, pulled from the retailer&apos;s own product page. Time-limited deals are at the top with their end time when there are any, then the biggest discounts, then the deals we can put next to a real tool-truck price ({truckPairs.length} today, {onlineCheaper} cheaper online). Every card links to the page the price came from.
         </p>
       </header>
 
       <TopSignup source="seo-top-black-friday" />
 
+      {timed.length > 0 && (
       <section aria-labelledby="ending">
         <h2 id="ending" className="mb-2 text-2xl font-black text-white">Ending soon ({timed.length})</h2>
-        {timed.length ? (
-          <>
+        <>
             <ul className="mb-3 list-disc space-y-1 pl-5 text-sm">
               {timed.map(({ d, end }) => (
                 <li key={d.slug}>
@@ -78,10 +78,14 @@ export default async function BlackFridayToolDeals() {
               ))}
             </ul>
             <DealGrid deals={timed.map((x) => x.d)} />
-          </>
-        ) : (
-          <p>No time-limited deals are listed right now. Check back; flash deals show up here with their end time.</p>
-        )}
+        </>
+      </section>
+      )}
+
+      <section aria-labelledby="biggest">
+        <h2 id="biggest" className="mb-2 text-2xl font-black text-white">Biggest discounts right now</h2>
+        {biggest.length ? <DealGrid deals={biggest} /> : <p>No discounted deals are listed right now.</p>}
+        <p className="mt-3 text-xs text-steel-400">The percent off is against the retailer&apos;s own compare-at or list price, which is their figure, not a market price. Treat it as a hint. Amazon prices change often, and any price can change after we check.</p>
       </section>
 
       <aside className="rounded-xl border border-safety-500/60 bg-shop-900 p-4">
@@ -120,12 +124,6 @@ export default async function BlackFridayToolDeals() {
           <p className="mt-2 text-xs text-steel-400">Truck prices are from the truck brand&apos;s own website, last checked {truckChecked}; the price on the truck, and any truck holiday promo, can differ. We don&apos;t list Snap-on or Matco prices. More on this: <Link className="underline" href="/tool-truck-vs-online-prices">is the tool truck worth it?</Link></p>
         </section>
       )}
-
-      <section aria-labelledby="biggest">
-        <h2 id="biggest" className="mb-2 text-2xl font-black text-white">Biggest discounts right now</h2>
-        {biggest.length ? <DealGrid deals={biggest} /> : <p>No discounted deals are listed right now.</p>}
-        <p className="mt-3 text-xs text-steel-400">The percent off is against the retailer&apos;s own compare-at or list price, which is their figure, not a market price. Treat it as a hint. Amazon prices change often, and any price can change after we check.</p>
-      </section>
 
       <section aria-labelledby="cats">
         <h2 id="cats" className="mb-2 text-2xl font-black text-white">Shop by category</h2>
