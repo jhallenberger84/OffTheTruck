@@ -11,7 +11,8 @@ export const metadata = { title: "Search", robots: { index: false } };
 
 export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = String((await searchParams).q ?? "").trim().slice(0, 100);
-  const results = q ? searchDeals(await getActiveDeals(), q) : [];
+  const all = await getActiveDeals();
+  const results = q ? searchDeals(all, q) : [];
   if (q && results.length === 0 && !isInternal(await headers())) {
     try {
       const sql = await db();
@@ -34,6 +35,14 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
       ) : (
         <DealGrid deals={results} />
       )}
+      {results.length === 0 && all.length > 0 ? (
+        <section className="mt-8">
+          <h2 className="mb-3 text-xl font-black uppercase tracking-tight text-white">
+            Top deals <span className="text-safety-500">right now</span>
+          </h2>
+          <DealGrid deals={all.slice(0, 6)} />
+        </section>
+      ) : null}
       {q ? <SignupBlock source="search" /> : null}
     </>
   );
