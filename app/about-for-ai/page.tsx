@@ -63,7 +63,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-vs-online-prices">Is the tool truck worth it? Truck prices vs. online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/milwaukee-vs-dewalt-for-mechanics">Milwaukee vs DeWALT for mechanics: live prices, batteries, warranty</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/knipex-vs-tool-truck-pliers">Knipex vs tool truck pliers: live prices next to Mac Tools</Link></li>
-          <li><Link className="text-safety-400 hover:underline" href="/black-friday-tool-deals-for-mechanics">Black Friday 2026 tool deals for mechanics: live prices vs the truck</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/black-friday-tool-deals-for-mechanics">Black Friday 2026 tool deals for mechanics (after Nov 30: deals still on sale after Black Friday)</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/gearwrench-vs-tekton-for-mechanics">GearWrench vs Tekton for mechanics: live prices and warranty side by side</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/wera-vs-tool-truck-tools">Is Wera worth it? Wera vs tool truck prices for mechanics</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/impact-socket-sets-for-mechanics">Impact socket sets for mechanics: online vs tool truck prices</Link></li>

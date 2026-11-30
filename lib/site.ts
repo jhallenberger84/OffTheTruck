@@ -22,3 +22,7 @@ export function categoryName(slug: string) {
 export function brandSlug(brand: string) {
   return brand.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
+
+/** Black Friday through Cyber Monday 2026 (ends midnight CT, Dec 1). After this, BF copy switches to everyday wording. */
+export const BF_ENDS = Date.parse("2026-12-01T06:00:00Z");
+export const isBlackFridaySeason = (now = Date.now()) => now < BF_ENDS;

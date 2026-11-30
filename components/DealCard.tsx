@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pctOff, type Deal } from "@/lib/deals";
+import { isNew, lastUpdated, newThisWeek, pctOff, type Deal } from "@/lib/deals";
 import { brandColor } from "@/lib/brands";
 import { brandSlug, categoryName } from "@/lib/site";
 import { ArrowIcon, CategoryIcon, TruckIcon } from "./Icons";
@@ -85,6 +85,9 @@ export function DealCard({ d, rank }: { d: Deal; rank?: number }) {
             <span className="text-[11px] font-bold uppercase leading-none">off</span>
           </span>
         ) : null}
+        {isNew(d) ? (
+          <span className={`absolute left-2 ${rank ? "top-12" : "top-3"} rounded-sm bg-green-500 px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-black shadow ring-1 ring-black/60`}>New this week</span>
+        ) : null}
         {d.condition ? (
           <span className="absolute bottom-0 left-0 bg-amber-300 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-black">{d.condition}</span>
         ) : null}
@@ -134,5 +137,21 @@ export function DealGrid({ deals, numbered }: { deals: Deal[]; numbered?: boolea
         <DealCard key={d.slug} d={d} rank={numbered ? i + 1 : undefined} />
       ))}
     </div>
+  );
+}
+
+const updatedDay = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" });
+
+/** "Updated <date> · N new this week" line for any deal list. */
+export function FreshLine({ deals, className = "" }: { deals: Deal[]; className?: string }) {
+  const last = lastUpdated(deals);
+  const fresh = newThisWeek(deals).length;
+  if (!last) return null;
+  return (
+    <p className={`text-xs font-semibold text-steel-300 ${className}`}>
+      <span className="text-green-400">&#9679;</span> Updated {updatedDay(last)}
+      {fresh ? <> · <span className="text-white">{fresh} new this week</span></> : null} · new deals added every week, lineup reshuffles daily
+    </p>
   );
 }

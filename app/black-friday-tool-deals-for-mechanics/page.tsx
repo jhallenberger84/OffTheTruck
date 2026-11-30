@@ -5,18 +5,27 @@ import { SignupBlock } from "@/components/SignupBlock";
 import { TopSignup } from "@/components/TopSignup";
 import { ShareBar } from "@/components/ShareBar";
 import { catalogFacts, fmtDate } from "@/lib/facts";
-import { pctOff, type Deal } from "@/lib/deals";
+import { newThisWeek, pctOff, type Deal } from "@/lib/deals";
+import { isBlackFridaySeason } from "@/lib/site";
 
 export const revalidate = 300;
 
 const PATH = "/black-friday-tool-deals-for-mechanics";
-export const metadata: Metadata = {
+const BF_META = {
   title: "Black Friday 2026 tool deals for mechanics: live prices vs the truck",
   description:
     "Black Friday 2026 tool deals for auto techs, checked against the retailer's own page: flash sales with their end time, deals next to a real Mac Tools truck price, and the biggest discounts on Milwaukee, DeWALT, GearWrench, Knipex, Tekton and more.",
-  alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
 };
+const AFTER_META = {
+  title: "Tool deals still on sale after Black Friday 2026, for mechanics",
+  description:
+    "Black Friday and Cyber Monday 2026 are over. These are the tool deals for auto techs still live right now, rechecked on the retailer's own page, with new deals added every week and Mac Tools truck prices where we have a real match.",
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const m = isBlackFridaySeason() ? BF_META : AFTER_META;
+  return { ...m, alternates: { canonical: PATH }, openGraph: { url: PATH, type: "article", title: m.title, description: m.description } };
+}
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
@@ -51,19 +60,40 @@ export default async function BlackFridayToolDeals() {
     .sort((a, b) => pctOff(b) - pctOff(a))
     .slice(0, 9);
   const lastChecked = fmtDate(f.lastChecked);
+  const bf = isBlackFridaySeason();
+  const fresh = newThisWeek(f.deals).slice(0, 6);
   const truckChecked = fmtDate(truckPairs.reduce<string | null>((m, d) => (d.truck_checked_at && (!m || d.truck_checked_at > m) ? d.truck_checked_at : m), null));
 
   return (
     <article className="mx-auto max-w-5xl space-y-8 text-steel-300">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-safety-400">Black Friday 2026, prices updated live</p>
-        <h1 className="mt-1 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">Black Friday tool deals for mechanics</h1>
-        <p className="mt-3 max-w-3xl">
-          Black Friday is Friday, November 27, 2026, and Cyber Monday is November 30, but retailers are already running sales. This page lists the {f.total} tool deals we track right now, prices last checked {lastChecked}, pulled from the retailer&apos;s own product page. Time-limited deals are at the top with their end time when there are any, then the biggest discounts, then the deals we can put next to a real tool-truck price ({truckPairs.length} today, {onlineCheaper} cheaper online). Every card links to the page the price came from.
-        </p>
+        {bf ? (
+          <>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-safety-400">Black Friday 2026, prices updated live</p>
+            <h1 className="mt-1 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">Black Friday tool deals for mechanics</h1>
+            <p className="mt-3 max-w-3xl">
+              Black Friday is Friday, November 27, 2026, and Cyber Monday is November 30, but retailers are already running sales. This page lists the {f.total} tool deals we track right now, prices last checked {lastChecked}, pulled from the retailer&apos;s own product page. Time-limited deals are at the top with their end time when there are any, then the biggest discounts, then the deals we can put next to a real tool-truck price ({truckPairs.length} today, {onlineCheaper} cheaper online). Every card links to the page the price came from.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-safety-400">Black Friday is over. These deals are still live.</p>
+            <h1 className="mt-1 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">Tool deals still on sale after Black Friday</h1>
+            <p className="mt-3 max-w-3xl">
+              Black Friday (November 27) and Cyber Monday (November 30, 2026) are done, and a lot of the doorbusters ended with them. We pulled the expired ones. This page now lists the {f.total} tool deals that are still live, prices last checked {lastChecked} on the retailer&apos;s own product page, plus what we added this week. Where we have a real Mac Tools match, the truck price is next to it ({truckPairs.length} today, {onlineCheaper} cheaper online).
+            </p>
+          </>
+        )}
       </header>
 
       <TopSignup source="seo-top-black-friday" />
+
+      {!bf && fresh.length > 0 && (
+        <section aria-labelledby="new">
+          <h2 id="new" className="mb-2 text-2xl font-black text-white">New this week ({fresh.length})</h2>
+          <DealGrid deals={fresh} />
+        </section>
+      )}
 
       {timed.length > 0 && (
       <section aria-labelledby="ending">
@@ -88,11 +118,13 @@ export default async function BlackFridayToolDeals() {
         <p className="mt-3 text-xs text-steel-400">The percent off is against the retailer&apos;s own compare-at or list price, which is their figure, not a market price. Treat it as a hint. Amazon prices change often, and any price can change after we check.</p>
       </section>
 
+      {bf && (
       <aside className="rounded-xl border border-safety-500/60 bg-shop-900 p-4">
         <p className="text-sm font-black uppercase tracking-widest text-safety-400">Shopping Amazon&apos;s Black Friday sale anyway?</p>
         <p className="mt-1 text-sm">Start from this link. Whatever you buy in the next 24 hours, Amazon pays Off the Truck a small cut. Costs you nothing, keeps this site free.</p>
         <a href="/go/amazon-bf" rel="nofollow sponsored noopener" target="_blank" className="mt-3 inline-flex items-center rounded-md bg-safety-500 px-4 py-2 text-sm font-black uppercase tracking-wide text-black hover:bg-safety-400">Open Amazon Black Friday deals</a>
       </aside>
+      )}
 
       {truckPairs.length > 0 && (
         <section aria-labelledby="truck">
@@ -135,7 +167,7 @@ export default async function BlackFridayToolDeals() {
       </section>
 
       <section aria-labelledby="tips">
-        <h2 id="tips" className="mb-2 text-2xl font-black text-white">Black Friday buying, tech to tech</h2>
+        <h2 id="tips" className="mb-2 text-2xl font-black text-white">{bf ? "Black Friday buying" : "Buying on sale"}, tech to tech</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li><strong className="text-white">Price the batteries, not just the tool.</strong> If you&apos;re already on a platform, a battery or kit deal is usually worth more than a bare tool. We work out cost per amp-hour on <Link className="text-safety-400 hover:underline" href="/milwaukee-vs-dewalt-for-mechanics">Milwaukee vs DeWALT</Link>.</li>
           <li><strong className="text-white">Keep the order email.</strong> GearWrench says that for online purchases it may ask for proof of purchase on a warranty claim (<a className="text-safety-400 hover:underline" href={GEARWRENCH_WARRANTY} rel="noopener" target="_blank">GearWrench warranty</a>). Milwaukee says its warranty comes with tools bought from an authorized Milwaukee distributor, recommends keeping the receipt, and lists the M18 REDLITHIUM 48-11-1850R battery at three years (<a className="text-safety-400 hover:underline" href={MILWAUKEE_WARRANTY} rel="noopener" target="_blank">Milwaukee warranty</a>).</li>
@@ -147,7 +179,7 @@ export default async function BlackFridayToolDeals() {
 
       <p className="text-sm text-steel-300">Paying weekly on the truck? <Link className="font-semibold text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Run it through the payment calculator</Link> or see <Link className="font-semibold text-safety-400 hover:underline" href="/vs">every truck vs. online price pair</Link>.</p>
 
-      <ShareBar path={PATH} text="Black Friday tool deals for mechanics, next to the truck price. Checked daily." source="black-friday" />
+      <ShareBar path={PATH} text={bf ? "Black Friday tool deals for mechanics, next to the truck price. Checked daily." : "Tool deals still on sale after Black Friday, next to the truck price. Checked daily."} source="black-friday" />
 
       <section aria-labelledby="sources" className="text-sm">
         <h2 id="sources" className="mb-2 text-xl font-black text-white">Sources</h2>

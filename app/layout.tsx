@@ -6,7 +6,7 @@ import { CategoryIcon } from "@/components/Icons";
 import { LogoMark } from "@/components/Logo";
 import { SponsorBar } from "@/components/SponsorBar";
 import { activeSponsor } from "@/lib/sponsor";
-import { CATEGORIES, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { CATEGORIES, isBlackFridaySeason, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -46,7 +46,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/submit" className="hidden rounded-md border border-safety-500 px-3 py-1.5 text-sm font-semibold text-safety-400 hover:bg-safety-500 hover:text-black sm:block">Submit a deal</Link>
           </div>
           <nav className="mx-auto flex max-w-6xl gap-4 overflow-x-auto px-4 pb-2 text-sm text-steel-300 [scrollbar-width:none]">
-            <Link href="/black-friday-tool-deals-for-mechanics" className="shrink-0 font-bold text-safety-400 hover:text-white">Black Friday</Link>
+            {isBlackFridaySeason() ? (
+              <Link href="/black-friday-tool-deals-for-mechanics" className="shrink-0 font-bold text-safety-400 hover:text-white">Black Friday</Link>
+            ) : (
+              <Link href="/#new" className="shrink-0 font-bold text-safety-400 hover:text-white">New this week</Link>
+            )}
             {CATEGORIES.map((c) => (
               <Link key={c.slug} href={`/c/${c.slug}`} className="inline-flex shrink-0 items-center gap-1.5 hover:text-white">
                 <CategoryIcon slug={c.slug} className="h-4 w-4 text-safety-500" />
@@ -87,7 +91,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <ul className="space-y-2">
                   <li><Link href="/brands" className="hover:text-white">All brands</Link></li>
                   <li><Link href="/daily" className="hover:text-white">Daily deals</Link> · <a href="/rss.xml" className="hover:text-white">RSS</a></li>
-                  <li><Link href="/black-friday-tool-deals-for-mechanics" className="hover:text-white">Black Friday tool deals</Link></li>
+                  <li><Link href="/black-friday-tool-deals-for-mechanics" className="hover:text-white">{isBlackFridaySeason() ? "Black Friday tool deals" : "Still on sale after Black Friday"}</Link></li>
                   <li><Link href="/vs" className="hover:text-white">Truck price vs. online</Link></li>
                   <li><Link href="/tool-truck-payment-calculator" className="hover:text-white">Truck payment calculator</Link></li>
                   <li><Link href="/flyer" className="hover:text-white">Printable shop flyer</Link></li>

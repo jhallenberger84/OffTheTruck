@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { BrandChip, DealGrid } from "@/components/DealCard";
+import { BrandChip, DealGrid, FreshLine } from "@/components/DealCard";
 import { CategoryChips } from "@/components/CategoryChips";
 import { CategoryIcon, TruckIcon } from "@/components/Icons";
 import { ProductImage } from "@/components/ProductImage";
 import { SignupBlock } from "@/components/SignupBlock";
 import { SignupForm } from "@/components/Forms";
 import { brandColor } from "@/lib/brands";
-import { brandsOf, getActiveDeals } from "@/lib/deals";
+import { brandsOf, getActiveDeals, newThisWeek } from "@/lib/deals";
 import { JsonLd } from "@/components/JsonLd";
-import { brandSlug, CATEGORIES, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { brandSlug, CATEGORIES, isBlackFridaySeason, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -19,6 +19,11 @@ export default async function Home() {
   const latest = deals.reduce((m, d) => (d.checked_at > m ? d.checked_at : m), "");
   const when = latest ? new Date(latest).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "America/Chicago" }) : "";
   const brands = brandsOf(deals);
+  const fresh = newThisWeek(deals).slice(0, 6);
+  const freshSlugs = new Set(fresh.map((d) => d.slug));
+  const top = deals.filter((d) => !freshSlugs.has(d.slug)).slice(0, 12);
+  const topSlugs = new Set(top.map((d) => d.slug));
+  const rest = deals.filter((d) => !freshSlugs.has(d.slug) && !topSlugs.has(d.slug));
   const beatTruck = deals.filter((d) => d.truck_price && d.truck_price > d.sale_price);
   const best = [...beatTruck].sort((a, b) => (b.truck_price! - b.sale_price) - (a.truck_price! - a.sale_price))[0];
 
@@ -49,7 +54,7 @@ export default async function Home() {
               <a href="#deals" className="rounded-md bg-safety-500 px-5 py-3 text-sm font-black uppercase tracking-wide text-black shadow-lg shadow-black/40 hover:bg-safety-400">See today&apos;s deals</a>
             </div>
             <div id="hero-signup" className="mt-5 max-w-md rounded-lg bg-black/45 p-3 ring-1 ring-white/10">
-              <p className="mb-2 text-sm font-semibold text-white">Black Friday week: get the 5 best tool deals in one short email every morning, prices rechecked daily. No spam, unsubscribe anytime.</p>
+              <p className="mb-2 text-sm font-semibold text-white">{isBlackFridaySeason() ? "Cyber Monday: get" : "Get"} the 5 best tool deals in one short email every morning, prices rechecked daily. No spam, unsubscribe anytime.</p>
               <SignupForm source="home-hero" />
             </div>
             <dl className="mt-6 grid max-w-lg grid-cols-3 gap-2 text-center">
@@ -104,13 +109,27 @@ export default async function Home() {
         ))}
       </div>
 
+      {fresh.length > 0 && (
+        <section id="new" className="mt-8 scroll-mt-4">
+          <div className="mb-1 flex items-end justify-between gap-3">
+            <h2 className="text-2xl font-black uppercase tracking-tight text-white">
+              New <span className="text-safety-500">this week</span>
+            </h2>
+            <span className="hidden text-xs text-steel-400 sm:block">Just added, prices checked on the store page.</span>
+          </div>
+          <FreshLine deals={deals} className="mb-4" />
+          <DealGrid deals={fresh} />
+        </section>
+      )}
+
       <div id="deals" className="mb-4 mt-8 flex scroll-mt-4 items-end justify-between gap-3">
         <h2 className="text-2xl font-black uppercase tracking-tight text-white">
           Today&apos;s top 12 <span className="text-safety-500">deals</span>
         </h2>
         <span className="hidden text-xs text-steel-400 sm:block">Ranked by real savings. Prices change fast; confirm on the store page.</span>
       </div>
-      <DealGrid deals={deals.slice(0, 12)} numbered />
+      {fresh.length === 0 && <FreshLine deals={deals} className="-mt-2 mb-4" />}
+      <DealGrid deals={top} numbered />
 
       <div id="signup" className="scroll-mt-4">
         <SignupBlock source="home" />
@@ -129,10 +148,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {deals.length > 12 && (
+      {rest.length > 0 && (
         <section>
           <h2 className="mb-4 text-2xl font-black uppercase tracking-tight text-white">More <span className="text-safety-500">deals</span></h2>
-          <DealGrid deals={deals.slice(12)} />
+          <DealGrid deals={rest} />
         </section>
       )}
     </>
