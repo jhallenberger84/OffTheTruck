@@ -81,7 +81,7 @@ function dailyJitter(slug: string, day: string, max: number) {
  */
 export function score(d: Deal, day = chicagoDay(), now = Date.now()) {
   const beatsTruck = d.truck_price && d.truck_price > d.sale_price ? 10 : 0;
-  return (d.featured ? 15 : 0) + (isNew(d, now) ? 20 : 0) + Math.min(pctOff(d), 40) + beatsTruck + dailyJitter(d.slug, day, 15);
+  return (d.featured ? 15 : 0) + (isNew(d, now) ? 10 : 0) + Math.min(pctOff(d), 40) + beatsTruck + dailyJitter(d.slug, day, 20);
 }
 function ranker() {
   const day = chicagoDay();

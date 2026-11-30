@@ -3,7 +3,7 @@
 Goal: the site never looks static. Every week: at least 8-10 new, verified deals, stale ones expired, and featured picks rotated. The homepage handles the rest on its own:
 
 - **New this week** section (`/#new`) shows the 6 newest deals added in the last 7 days (by `created_at`), and every card added in the last 7 days gets a green "New this week" badge.
-- **Ranking rotates daily**: `lib/deals.ts` `score()` = capped % off + truck bump + featured bump (+15) + new-this-week bump (+20) + a daily per-deal shuffle (0-14, seeded by the Chicago date). So the top 12 reshuffles every day and new deals rise for a week.
+- **Ranking rotates daily**: `lib/deals.ts` `score()` = capped % off + truck bump + featured bump (+15) + new-this-week bump (+10) + a daily per-deal shuffle (0-19, seeded by the Chicago date). So the top 12 reshuffles every day and new deals rise for a week.
 - **Updated line** ("Updated Mon, Dec 7, 2026 · N new this week") on the homepage, category pages and brand pages, from the latest `checked_at`.
 
 ## Steps
