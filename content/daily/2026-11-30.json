@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "subject": "DeWALT 20V MAX 5.0Ah battery $89 at ToolNut (compare-at $169)",
+  "summary": "A DeWALT DCB205 20V MAX 5.0Ah battery at $89 at ToolNut, against the retailer's own $169 compare-at price.",
+  "body": [
+    "Monday battery pick: the DeWALT DCB205 20V MAX 5.0Ah is $89 at ToolNut, in stock when we checked this morning.",
+    "ToolNut lists a compare-at price of $169, about 47% off ($80). Compare-at is the retailer's own number, not a street price, and no end date is listed, so it could end without notice.",
+    "Tip: if you run DeWALT 20V tools, price per amp-hour is the quick way to compare packs. This one works out to about $17.80 per Ah. Every deal we track, rechecked daily, is at offthetruckhq.com."
+  ],
+  "deals": [
+    {
+      "slug": "dewalt-dewalt-20v-max-5-0ah-battery-promo-dcb205",
+      "title": "DeWALT 20V MAX 5.0Ah Battery (PROMO DCB205)",
+      "retailer": "ToolNut",
+      "sale_price": 89,
+      "list_price": 169,
+      "source_url": "https://www.toolnut.com/products/dewalt-dcb205-20v-max-5-ah-lithium-ion-battery-promo",
+      "checked_at": "2026-11-30T10:50:00Z"
+    }
+  ]
+}
