@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "subject": "Hazet 2152-600 multimeter $242.49 vs. Mac Tools EM730 $299.99",
+  "summary": "A Hazet 2152-600 digital multimeter at $242.49 at KC Tool, against $299.99 for Mac Tools' EM730.",
+  "body": [
+    "Diagnostic pick: the Hazet 2152-600 multimeter is $242.49 at KC Tool, in stock when we checked this morning.",
+    "Mac Tools lists its EM730 Pro Digital Multimeter at $299.99 on its site. That is $57.50 less for the Hazet. They are different meters, so compare the specs. The Hazet covers 0-600 V AC/DC, 10 A, frequency, duty cycle and diode test, and includes a temperature probe and test probes.",
+    "Tip: for a meter you use daily, check the accessories that come with it before comparing price. Every deal we track, rechecked daily, is at offthetruckhq.com."
+  ],
+  "deals": [
+    {
+      "slug": "hazet-2152-600-multimeter",
+      "title": "Hazet 2152-600 Multimeter",
+      "retailer": "KC Tool",
+      "sale_price": 242.49,
+      "list_price": 442.26,
+      "source_url": "https://www.kctool.com/products/hazet-2152-600-multimeter",
+      "truck_brand": "Mac Tools",
+      "truck_title": "Mac Tools EM730 Pro Digital Multimeter",
+      "truck_price": 299.99,
+      "truck_url": "https://www.mactools.com/products/em730",
+      "checked_at": "2026-12-01T10:50:00Z"
+    }
+  ]
+}
