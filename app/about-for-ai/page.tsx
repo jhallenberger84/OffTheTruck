@@ -75,6 +75,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/torque-wrenches-for-mechanics">Torque wrenches for mechanics: online deals vs Mac Tools truck prices</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/wrench-sets-for-mechanics">Wrench sets for mechanics: online deals vs Mac Tools truck prices</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/screwdriver-sets-for-mechanics">Screwdriver, bit and nut driver sets for mechanics: online deals vs Mac Tools truck prices</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/work-lights-for-mechanics">Work lights for mechanics: online deals vs Mac Tools truck prices</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/daily">Daily deal posts</Link></li>
