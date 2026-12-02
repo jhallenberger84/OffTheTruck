@@ -1,5 +1,6 @@
 // Usage: RESEND_API_KEY=... npx tsx --tsconfig scripts/tsconfig.json scripts/render-daily.tsx <YYYY-MM-DD> <broadcast|test:<email>> [outfile.html]
 // Writes <outfile>.html and .txt. "broadcast" keeps Resend's {{{RESEND_UNSUBSCRIBE_URL}}} placeholder; "test:<email>" uses a signed /unsubscribe link.
+// For a Resend broadcast, do not paste the subject into a shell heredoc ($ amounts will be eaten). Use scripts/build-daily-broadcast.sh instead (see docs/daily-broadcast.md).
 import { render } from "@react-email/render";
 import { readFileSync, writeFileSync } from "node:fs";
 import DailyEmail from "../emails/DailyPost";
