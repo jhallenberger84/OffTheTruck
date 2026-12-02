@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/wrench-sets-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/screwdriver-sets-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/work-lights-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/die-grinders-and-cut-off-tools-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/tool-truck-payment-calculator`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/vs`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     ...pairs.map((p) => ({ url: `${SITE_URL}/vs/${p.slug}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.6 })),
