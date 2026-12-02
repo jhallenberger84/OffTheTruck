@@ -41,7 +41,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function SignupForm({ source = "site", compact = false }: { source?: string; compact?: boolean }) {
+export function SignupForm({ source = "site", compact = false, cta = "Get the daily email" }: { source?: string; compact?: boolean; cta?: string }) {
   const { state, onSubmit } = useForm("/api/signup");
   return (
     <form onSubmit={onSubmit} className="space-y-2">
@@ -50,7 +50,7 @@ export function SignupForm({ source = "site", compact = false }: { source?: stri
         <input type="hidden" name="source" value={source} />
         <Honeypot />
         <button disabled={state.status === "sending"} className="shrink-0 rounded-md bg-safety-500 px-4 py-2 font-bold text-black hover:bg-safety-400 disabled:opacity-60">
-          {state.status === "sending" ? "Adding…" : "Get the daily email"}
+          {state.status === "sending" ? "Adding…" : cta}
         </button>
       </div>
       <Status state={state} okText="You're on the list. First email lands tomorrow morning." />
