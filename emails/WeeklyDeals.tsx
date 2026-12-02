@@ -1,6 +1,7 @@
-import { Body, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
+import { Body, Column, Container, Head, Heading, Hr, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
+import { IMG } from "../lib/dealImage";
 
-export type Pick = { slug: string; title: string; brand: string; sale_price: number; list_price: number; truck_price?: number | null; truck_brand?: string | null; retailer: string };
+export type Pick = { slug: string; title: string; brand: string; sale_price: number; list_price: number; truck_price?: number | null; truck_brand?: string | null; retailer: string; image?: string | null };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const off = (p: Pick) => Math.round((1 - p.sale_price / p.list_price) * 100);
@@ -31,15 +32,31 @@ export default function WeeklyDeals({
           </Section>
           <Section style={{ padding: "8px 20px 0" }}>
             <Heading as="h2" style={{ fontSize: 16, margin: "12px 0 4px", color: "#1a1d20" }}>Today&apos;s 5 picks</Heading>
-            {top.map((p, i) => (
-              <Text key={p.slug} style={{ fontSize: 14, lineHeight: "20px", margin: "10px 0", color: "#23272b" }}>
-                <strong style={{ color: "#e0560a" }}>{i + 1}.</strong>{" "}
-                <Link href={`${siteUrl}/go/${p.slug}?utm_source=newsletter`} style={{ color: "#1a1d20", fontWeight: 700, textDecoration: "underline" }}>
-                  {p.title}
-                </Link>{" "}
-                <strong>{usd(p.sale_price)}</strong> <span style={{ color: "#6b7280" }}>(was {usd(p.list_price)}, {off(p)}% off at {p.retailer}{p.truck_price && p.truck_brand ? `; ${p.truck_brand} version ${usd(p.truck_price)}` : ""})</span>
-              </Text>
-            ))}
+            {top.map((p, i) => {
+              const go = `${siteUrl}/go/${p.slug}?utm_source=newsletter`;
+              const text = (
+                <Text style={{ fontSize: 14, lineHeight: "20px", margin: "10px 0", color: "#23272b" }}>
+                  <strong style={{ color: "#e0560a" }}>{i + 1}.</strong>{" "}
+                  <Link href={go} style={{ color: "#1a1d20", fontWeight: 700, textDecoration: "underline" }}>
+                    {p.title}
+                  </Link>{" "}
+                  <strong>{usd(p.sale_price)}</strong> <span style={{ color: "#6b7280" }}>(was {usd(p.list_price)}, {off(p)}% off at {p.retailer}{p.truck_price && p.truck_brand ? `; ${p.truck_brand} version ${usd(p.truck_price)}` : ""})</span>
+                </Text>
+              );
+              if (!p.image) return <Section key={p.slug}>{text}</Section>;
+              return (
+                <Section key={p.slug}>
+                  <Row>
+                    <Column style={{ width: IMG.thumb.w + 14, verticalAlign: "top", paddingTop: 10 }}>
+                      <Link href={go}>
+                        <Img src={p.image} alt={`${p.title} at ${p.retailer}`} width={IMG.thumb.w} height={IMG.thumb.h} style={{ display: "block", border: "1px solid #e5e7eb", borderRadius: 6, background: "#ffffff", color: "#6b7280", fontSize: 12 }} />
+                      </Link>
+                    </Column>
+                    <Column style={{ verticalAlign: "top" }}>{text}</Column>
+                  </Row>
+                </Section>
+              );
+            })}
             <Text style={{ fontSize: 14, margin: "16px 0" }}>
               <Link href={`${siteUrl}/?utm_source=newsletter`} style={{ background: "#ff6a13", color: "#000", padding: "10px 16px", borderRadius: 6, fontWeight: 700, textDecoration: "none" }}>
                 See all deals

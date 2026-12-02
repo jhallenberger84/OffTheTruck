@@ -14,6 +14,7 @@ export type DailyDeal = {
   truck_price?: number;
   truck_url?: string;
   checked_at: string; // ISO timestamp the prices were checked
+  image?: string; // email photo URL; filled in automatically when the email is rendered (scripts/render-daily.tsx), don't set by hand
 };
 
 export type DailyPost = {

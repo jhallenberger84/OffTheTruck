@@ -4,6 +4,7 @@
 //
 //   node scripts/weekly-refresh.mjs report                 # counts, new this week, stale checks, featured
 //   node scripts/weekly-refresh.mjs add deals.json         # POST each deal in a JSON array (skips slugs that exist)
+//   node scripts/weekly-refresh.mjs images                 # active deals with no product photo (emails need one for every deal)
 //   node scripts/weekly-refresh.mjs expire <slug> [...]    # mark expired (kept for history, hidden on site)
 //   node scripts/weekly-refresh.mjs feature <slug> [...]   # unfeature everything else, feature these (3-4 picks/week)
 import { readFileSync, existsSync } from "node:fs";
@@ -33,6 +34,8 @@ if (cmd === "report") {
   for (const d of deals) byRetailer[d.retailer] = (byRetailer[d.retailer] || 0) + 1;
   console.log(`active: ${deals.length}  new in last 7 days: ${fresh.length}  not rechecked in 3+ days: ${stale.length}`);
   console.log("by retailer:", JSON.stringify(byRetailer));
+  const noPhoto = deals.filter((d) => !d.image_url);
+  console.log(`no product photo: ${noPhoto.length}${noPhoto.length ? "  (run: node scripts/weekly-refresh.mjs images)" : ""}`);
   console.log("featured:", deals.filter((d) => d.featured).map((d) => d.slug).join(", ") || "(none)");
   console.log("\nnew this week:");
   for (const d of fresh) console.log(`  ${ct(d.created_at)}  $${d.sale_price} (was $${d.list_price})  ${d.retailer}  ${d.slug}`);
@@ -45,9 +48,16 @@ if (cmd === "report") {
   for (const d of list) {
     if (d.slug && have.has(d.slug)) { console.log(`skip (exists): ${d.slug}`); continue; }
     if (!d.url || !d.sale_price || !d.list_price) { console.log(`skip (missing url/price): ${d.title}`); continue; }
-    const r = await api("POST", "deals", d);
-    console.log(`added: ${r.deal.slug}  $${r.deal.sale_price}`);
+    const r = await api("POST", "deals", d); // the API auto-finds the retailer photo when image_url is missing
+    console.log(`added: ${r.deal.slug}  $${r.deal.sale_price}  photo: ${r.deal.image_url ? "yes" : "NO PHOTO"}`);
+    if (r.warning) console.log(`  !! ${r.slug ?? r.deal.slug}: ${r.warning}`);
   }
+} else if (cmd === "images") {
+  const { deals } = await api("GET", "deals?status=active");
+  const none = deals.filter((d) => !d.image_url);
+  console.log(`${deals.length - none.length}/${deals.length} active deals have a photo`);
+  for (const d of none) console.log(`  NO PHOTO  ${d.retailer}  ${d.slug}  ${d.url}`);
+  if (none.length) console.log('\nFix: PATCH /api/admin/deals {"slug","image_url"} with the retailer image of that exact item, then `python3 scripts/mirror-deal-images.py`, commit public/deal-images, push.');
 } else if (cmd === "expire") {
   for (const slug of args) {
     const r = await api("DELETE", `deals?slug=${encodeURIComponent(slug)}`);
@@ -61,6 +71,6 @@ if (cmd === "report") {
   }
   for (const slug of want) { await api("PATCH", "deals", { slug, featured: true }); console.log(`featured: ${slug}`); }
 } else {
-  console.log("usage: report | add <file.json> | expire <slug...> | feature <slug...>");
+  console.log("usage: report | add <file.json> | images | expire <slug...> | feature <slug...>");
   process.exit(1);
 }

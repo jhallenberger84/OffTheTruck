@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { isAdmin, noDb, unauthorized } from "@/lib/admin";
 import { readBody } from "@/lib/http";
 import { cleanDeal } from "@/lib/dealInput";
+import { findProductImage } from "@/lib/findImage";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +24,15 @@ export async function POST(req: Request) {
   if (!sql) return noDb();
   const c = cleanDeal(await readBody(req));
   if (!c.ok) return NextResponse.json({ error: c.error }, { status: 400 });
+  // Every deal needs a product photo of that exact item (emails show it). Auto-find the retailer's image when none was given.
+  if (!c.value.image_url) {
+    const found = await findProductImage(String(c.value.url));
+    if (found) c.value.image_url = found;
+  }
   try {
     const [row] = await sql`insert into entries ${sql(c.value as never)} returning *`;
-    return NextResponse.json({ ok: true, deal: row }, { status: 201 });
+    const warning = row.image_url ? undefined : "NO PHOTO: could not find the retailer's product image. PATCH /api/admin/deals { slug, image_url } with the retailer's image of this exact item, then run scripts/mirror-deal-images.py.";
+    return NextResponse.json({ ok: true, deal: row, ...(warning ? { warning } : {}) }, { status: 201 });
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 409 });
   }

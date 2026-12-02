@@ -1,4 +1,5 @@
-import { Body, Container, Head, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
+import { Body, Column, Container, Head, Hr, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
+import { IMG } from "../lib/dealImage";
 import type { DailyPost } from "../lib/daily";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -28,14 +29,48 @@ export default function DailyEmail({ post, siteUrl = "https://offthetruckhq.com"
           )}
           <Section style={{ padding: "8px 20px 0" }}>
             {post.body.map((para, i) => <Text key={i} style={p}>{para}</Text>)}
-            {post.deals.map((d) => (
-              <Text key={d.slug} style={{ ...p, borderLeft: "3px solid #ff6a13", paddingLeft: 10 }}>
-                <Link href={`${siteUrl}/go/${d.slug}?utm_source=newsletter`} style={{ color: "#1a1d20", fontWeight: 700, textDecoration: "underline" }}>{d.title}</Link>
-                <br />
-                <strong>{usd(d.sale_price)}</strong> at {d.retailer}
-                {d.truck_price && d.truck_brand ? <> · {d.truck_brand}: {d.truck_url ? <Link href={d.truck_url} style={{ color: "#6b7280" }}>{usd(d.truck_price)}</Link> : usd(d.truck_price)}</> : null}
-              </Text>
-            ))}
+            {post.deals.map((d, i) => {
+              const go = `${siteUrl}/go/${d.slug}?utm_source=newsletter`;
+              const alt = `${d.title} at ${d.retailer}`;
+              const imgStyle = { display: "block", border: "1px solid #e5e7eb", borderRadius: 6, background: "#ffffff", color: "#6b7280", fontSize: 13, lineHeight: "18px" } as const;
+              const details = (
+                <>
+                  <Link href={go} style={{ color: "#1a1d20", fontWeight: 700, textDecoration: "underline" }}>{d.title}</Link>
+                  <br />
+                  <strong>{usd(d.sale_price)}</strong> at {d.retailer}
+                  {d.truck_price && d.truck_brand ? <> · {d.truck_brand}: {d.truck_url ? <Link href={d.truck_url} style={{ color: "#6b7280" }}>{usd(d.truck_price)}</Link> : usd(d.truck_price)}</> : null}
+                </>
+              );
+              if (d.image && i === 0) {
+                // Main deal: big photo (links to the same /go link as the title), then the details.
+                return (
+                  <Section key={d.slug} style={{ margin: "10px 0" }}>
+                    <Link href={go}>
+                      <Img src={d.image} alt={alt} width={IMG.hero.w} height={IMG.hero.h} style={{ ...imgStyle, width: "100%", maxWidth: IMG.hero.w, height: "auto" }} />
+                    </Link>
+                    <Text style={{ ...p, borderLeft: "3px solid #ff6a13", paddingLeft: 10 }}>{details}</Text>
+                  </Section>
+                );
+              }
+              if (d.image) {
+                // Secondary deals: small thumbnail next to the details.
+                return (
+                  <Section key={d.slug} style={{ margin: "10px 0", borderLeft: "3px solid #ff6a13" }}>
+                    <Row>
+                      <Column style={{ width: IMG.thumb.w + 22, verticalAlign: "top", paddingLeft: 10 }}>
+                        <Link href={go}>
+                          <Img src={d.image} alt={alt} width={IMG.thumb.w} height={IMG.thumb.h} style={imgStyle} />
+                        </Link>
+                      </Column>
+                      <Column style={{ verticalAlign: "top" }}>
+                        <Text style={{ ...p, margin: 0 }}>{details}</Text>
+                      </Column>
+                    </Row>
+                  </Section>
+                );
+              }
+              return <Text key={d.slug} style={{ ...p, borderLeft: "3px solid #ff6a13", paddingLeft: 10 }}>{details}</Text>;
+            })}
             <Text style={{ fontSize: 14, margin: "16px 0" }}>
               <Link href={`${siteUrl}/daily/${post.date}?utm_source=newsletter`} style={{ background: "#ff6a13", color: "#000", padding: "10px 16px", borderRadius: 6, fontWeight: 700, textDecoration: "none" }}>
                 See all deals on the site

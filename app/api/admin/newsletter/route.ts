@@ -5,6 +5,7 @@ import { isAdmin, unauthorized } from "@/lib/admin";
 import { getActiveDeals } from "@/lib/deals";
 import { activeSponsor } from "@/lib/sponsor";
 import { SITE_URL } from "@/lib/site";
+import { dealImageUrl } from "@/lib/dealImage";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(req: Request) {
   if (!isAdmin(req)) return unauthorized();
-  const picks = (await getActiveDeals()).slice(0, 5);
+  const picks = (await getActiveDeals()).slice(0, 5).map((p) => ({ ...p, image: p.image_url ? dealImageUrl(p.slug, SITE_URL) : null }));
   const s = await activeSponsor();
   const dateLabel = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Chicago" });
   const el = WeeklyDeals({ picks, siteUrl: SITE_URL, dateLabel, sponsor: s ? { name: s.sponsor_name, url: `${SITE_URL}/go/sponsor?p=email` } : undefined });
