@@ -51,7 +51,7 @@ export default async function Home() {
               {deals.length} live deals on GearWrench, Milwaukee, DeWALT, Tekton, Knipex, Wera and more, with the truck-brand price when there&apos;s a fair match. Last checked {when}.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#deals" className="rounded-md bg-safety-500 px-5 py-3 text-sm font-black uppercase tracking-wide text-black shadow-lg shadow-black/40 hover:bg-safety-400">See today&apos;s {deals.length} deals &darr;</a>
+              <a href={fresh.length > 0 ? "#new" : "#deals"} className="rounded-md bg-safety-500 px-5 py-3 text-sm font-black uppercase tracking-wide text-black shadow-lg shadow-black/40 hover:bg-safety-400">See today&apos;s {deals.length} deals &darr;</a>
             </div>
             <div id="hero-signup" className="mt-5 max-w-md rounded-lg bg-black/45 p-3 ring-1 ring-white/10">
               <p className="mb-2 text-sm font-semibold text-white">{isBlackFridaySeason() ? "Cyber Monday: get" : "Get"} the 5 best tool deals in one short email every morning, prices rechecked daily. No spam, unsubscribe anytime.</p>
