@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03",
+  "subject": "Tekton Outlet extra 20% off ends tomorrow: screwdriver sets from $9",
+  "summary": "Tekton Outlet's extra 20% off in cart ends Dec 4 at 5:00 p.m. ET, and two 3-piece screwdriver sets are already half off list.",
+  "body": [
+    "Limited time: Tekton Outlet is taking an extra 20% off in cart, and it ends Dec 4, 2026 at 5:00 p.m. ET. No code needed.",
+    "Two picks, both in stock when we checked this morning. The 3-piece square hard handle set (DSQ91007) is $10.80 against $18.00 original, and the 3-piece long slotted high-torque set (X37) is $9.00 against $18.00. Both prices are before the extra 20% at checkout.",
+    "Cheap way to restock the screwdriver drawer. Every deal we track, rechecked daily, is at offthetruckhq.com."
+  ],
+  "deals": [
+    {
+      "slug": "tekton-dsq91007-square-screwdriver-set-outlet",
+      "title": "Tekton Square Hard Handle Black Oxide Blade Screwdriver Set, 3-Piece (S1-S3) DSQ91007 (Outlet)",
+      "retailer": "Tekton Outlet",
+      "sale_price": 10.8,
+      "list_price": 18,
+      "source_url": "https://www.tekton.com/square-hard-handle-screwdriver-set-3-piece-with-black-oxide-dsq91007",
+      "checked_at": "2026-12-03T10:48:07.891Z"
+    },
+    {
+      "slug": "tekton-x37-long-slotted-screwdriver-set-outlet",
+      "title": "Tekton Long Slotted High-Torque Screwdriver Set, 3-Piece (3/16-5/16 in.) X37 (Outlet)",
+      "retailer": "Tekton Outlet",
+      "sale_price": 9,
+      "list_price": 18,
+      "source_url": "https://www.tekton.com/long-slotted-high-torque-screwdriver-set-x37",
+      "checked_at": "2026-12-03T10:48:07.891Z"
+    }
+  ]
+}
