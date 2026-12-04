@@ -27,6 +27,7 @@ export type Deal = {
   status?: string;
   checked_at: string;
   created_at?: string | null;
+  expires_at?: string | null;
 };
 
 export function pctOff(d: Pick<Deal, "sale_price" | "list_price">) {
@@ -47,6 +48,7 @@ function normalize(r: Record<string, unknown>): Deal {
     checked_at: iso(r.checked_at) as string,
     truck_checked_at: iso(r.truck_checked_at),
     created_at: iso(r.created_at),
+    expires_at: iso(r.expires_at),
     // Rows seeded before the image column existed fall back to the image fetched with the seed data.
     image_url: (r.image_url as string | null) || seedImages.get(r.slug as string) || null,
   };

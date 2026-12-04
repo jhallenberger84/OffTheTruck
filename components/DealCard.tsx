@@ -10,6 +10,15 @@ const usd0 = (n: number) => n.toLocaleString("en-US", { style: "currency", curre
 const checked = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" });
 
+const DAY_MS = 86_400_000;
+/** "Sale ends Fri, Dec 4" when the deal has a real end date in the next 7 days; null otherwise. */
+function endsLabel(iso?: string | null, now = Date.now()) {
+  if (!iso) return null;
+  const t = new Date(iso).getTime();
+  if (!Number.isFinite(t) || t <= now || t - now > 7 * DAY_MS) return null;
+  return "Sale ends " + new Date(t).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago" });
+}
+
 export function BrandChip({ brand, size = "sm" }: { brand: string; size?: "sm" | "md" }) {
   const slug = brandSlug(brand);
   const c = brandColor(slug);
@@ -72,6 +81,7 @@ export function DealCard({ d, rank }: { d: Deal; rank?: number }) {
   const off = pctOff(d);
   const listSave = d.list_price > d.sale_price ? d.list_price - d.sale_price : 0;
   const color = brandColor(brandSlug(d.brand)).bg;
+  const ends = endsLabel(d.expires_at);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-shop-700 bg-shop-900 shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:border-safety-500/70">
       <a href={`/go/${d.slug}`} rel="nofollow sponsored noopener" target="_blank" className="relative block aspect-[4/3] overflow-hidden bg-white sm:aspect-[16/11]" tabIndex={-1} aria-hidden>
@@ -112,6 +122,9 @@ export function DealCard({ d, rank }: { d: Deal; rank?: number }) {
             <span className="line-through">{usd(d.list_price)}</span> <span className="text-xs">{(d.list_price_label || "List price").toLowerCase()}</span>
           </span>
         </div>
+        {ends ? (
+          <p className="mt-2 inline-flex w-fit items-center rounded bg-amber-300 px-2 py-0.5 text-xs font-black uppercase tracking-wide text-black">{ends}</p>
+        ) : null}
         {listSave > 0 && !d.truck_price ? (
           <p className="mt-1 text-sm font-bold text-green-400">You save {usd0(listSave)}</p>
         ) : null}
