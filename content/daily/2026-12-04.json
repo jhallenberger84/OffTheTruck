@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "subject": "Last day: Tekton Outlet extra 20% off ends 5 p.m. ET, nut drivers $16.80",
+  "summary": "Tekton Outlet's extra 20% off in cart ends today at 5:00 p.m. ET; a 5-piece nut driver set is $16.80 and a stubby screwdriver pair is $5.",
+  "body": [
+    "Last call: Tekton Outlet's extra 20% off in cart ends today, Dec 4, 2026 at 5:00 p.m. ET. No code needed.",
+    "Two cheap shop restocks, both in stock when we checked this morning: the 5-piece high-torque nut driver set (DHD91201, 6-10 mm) is $16.80 against $28.00 original, and the 2-piece stubby high-torque screwdriver set (DRV41208) is $5.00 against $10.00. Both prices are before the extra 20% at checkout.",
+    "Every deal we track is rechecked daily at offthetruckhq.com."
+  ],
+  "deals": [
+    {
+      "slug": "tekton-dhd91201-nut-driver-set-outlet",
+      "title": "Tekton High-Torque Black Oxide Nut Driver Set, 6-10 mm, 5 pc (DHD91201)",
+      "retailer": "Tekton Outlet",
+      "sale_price": 16.8,
+      "list_price": 28,
+      "source_url": "https://www.tekton.com/high-torque-nut-driver-set-dhd91201",
+      "checked_at": "2026-12-04T10:44:38.692Z"
+    },
+    {
+      "slug": "tekton-drv41208-stubby-screwdriver-set-outlet",
+      "title": "Tekton Stubby High-Torque Screwdriver Set, 2-Piece (P2, 1/4 in.) DRV41208 (Outlet)",
+      "retailer": "Tekton Outlet",
+      "sale_price": 5,
+      "list_price": 10,
+      "source_url": "https://www.tekton.com/stubby-phillips-slotted-high-torque-screwdriver-set-2-piece-with-black-oxide-drv41208",
+      "checked_at": "2026-12-04T10:44:38.692Z"
+    }
+  ]
+}
