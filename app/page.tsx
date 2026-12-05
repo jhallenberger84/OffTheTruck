@@ -57,7 +57,7 @@ export default async function Home() {
               <p className="mb-2 text-sm font-semibold text-white">{isBlackFridaySeason() ? "Cyber Monday: get" : "Get"} the 5 best tool deals in one short email every morning, prices rechecked daily. No spam, unsubscribe anytime.</p>
               <SignupForm source="home-hero" cta="Send me the 5 deals" />
             </div>
-            <dl className="mt-6 grid max-w-lg grid-cols-3 gap-2 text-center">
+            <dl className="mt-6 hidden max-w-lg grid-cols-3 gap-2 text-center sm:grid">
               <div className="rounded-lg bg-black/45 p-3 ring-1 ring-white/10">
                 <dt className="text-[11px] font-bold uppercase tracking-wider text-steel-400">Live deals</dt>
                 <dd className="font-mono text-2xl font-black text-white">{deals.length}</dd>
