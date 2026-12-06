@@ -52,6 +52,9 @@ export default async function Home() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={fresh.length > 0 ? "#new" : "#deals"} className="rounded-md bg-safety-500 px-5 py-3 text-sm font-black uppercase tracking-wide text-black shadow-lg shadow-black/40 hover:bg-safety-400">See today&apos;s {deals.length} deals &darr;</a>
+              {new Date() < new Date("2026-12-26T06:00:00Z") ? (
+                <a href="/christmas-gifts-for-mechanics" className="rounded-md bg-black/50 px-5 py-3 text-sm font-black uppercase tracking-wide text-white ring-1 ring-safety-500/60 hover:bg-black/70">Gift ideas for a tech &rarr;</a>
+              ) : null}
             </div>
             <div id="hero-signup" className="mt-5 max-w-md rounded-lg bg-black/45 p-3 ring-1 ring-white/10">
               <p className="mb-2 text-sm font-semibold text-white">{isBlackFridaySeason() ? "Cyber Monday: get" : "Get"} the 5 best tool deals in one short email every morning, prices rechecked daily. No spam, unsubscribe anytime.</p>
