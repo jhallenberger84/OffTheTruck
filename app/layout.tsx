@@ -51,6 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             ) : (
               <Link href="/#new" className="shrink-0 font-bold text-safety-400 hover:text-white">New this week</Link>
             )}
+            <Link href="/tools-for-automotive-students" className="shrink-0 font-bold text-safety-400 hover:text-white">Tech school tools</Link>
             {CATEGORIES.map((c) => (
               <Link key={c.slug} href={`/c/${c.slug}`} className="inline-flex shrink-0 items-center gap-1.5 hover:text-white">
                 <CategoryIcon slug={c.slug} className="h-4 w-4 text-safety-500" />
