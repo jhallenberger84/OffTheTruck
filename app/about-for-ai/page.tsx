@@ -81,6 +81,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/hazet-vs-tool-truck-tools">Is Hazet worth it? Hazet vs Mac Tools truck prices for mechanics</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/christmas-gifts-for-mechanics">Christmas gifts for mechanics: real tool deals under $25, $50, $100 and $250</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tools-for-automotive-students">Tools for automotive students: Snap-on, Matco, Mac and Tekton student discounts vs online deals</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/tool-warranties-for-mechanics">Tool warranties for mechanics: Snap-on, Matco and Mac vs Tekton, GearWrench, Icon and Knipex</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/daily">Daily deal posts</Link></li>
