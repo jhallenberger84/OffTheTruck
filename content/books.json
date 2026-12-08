@@ -1,5 +1,5 @@
 {
-  "_comment": "Books by Jacob Hallenberger shown on /books. Text comes from /workspace/promo (aplus/*/copy.md and series.md). To add an Amazon link later (for example when a Classic Shop Manual book goes live), set kindleUrl and/or paperbackUrl on that book; the page shows links only when they are set. Use plain https://www.amazon.com/dp/<ASIN> links with no affiliate tag.",
+  "_comment": "Books by Jacob Hallenberger shown on /books. Text comes from the promo kit (aplus/*/copy.md and series.md). Amazon links are stored plain (no tag); app/books/page.tsx adds the Associates tag at render time through outboundUrl() in lib/affiliate.ts (AMAZON_ASSOCIATE_TAG). To add an Amazon link later (for example when a Classic Shop Manual book goes live), set kindleUrl and/or paperbackUrl on that book; the page shows a button with its price only when the link is set.",
   "live": [
     {
       "id": "vehicle-maintenance",
@@ -18,7 +18,8 @@
       "alt": "Cover of Vehicle Maintenance, annotated edition, by Jacob Hallenberger",
       "kindleUrl": "https://www.amazon.com/dp/B0HTKFKHCZ",
       "kindlePrice": "$12.99",
-      "paperbackUrl": "https://www.amazon.com/dp/B0HV1DXGV8"
+      "paperbackUrl": "https://www.amazon.com/dp/B0HV1DXGV8",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "field-engineering",
@@ -29,7 +30,10 @@
       "coverWidth": 365,
       "coverHeight": 510,
       "alt": "Cover of Field Engineering, annotated edition, by Jacob Hallenberger",
-      "kindleUrl": "https://www.amazon.com/dp/B0H75ZHJYN"
+      "kindleUrl": "https://www.amazon.com/dp/B0H75ZHJYN",
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99",
+      "paperbackUrl": null
     },
     {
       "id": "survival",
@@ -40,7 +44,10 @@
       "coverWidth": 365,
       "coverHeight": 510,
       "alt": "Cover of Survival, annotated edition, by Jacob Hallenberger",
-      "kindleUrl": "https://www.amazon.com/dp/B0HHXYYNNR"
+      "kindleUrl": "https://www.amazon.com/dp/B0HHXYYNNR",
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99",
+      "paperbackUrl": null
     },
     {
       "id": "weapons",
@@ -51,7 +58,10 @@
       "coverWidth": 365,
       "coverHeight": 510,
       "alt": "Cover of Weapons, annotated edition, by Jacob Hallenberger",
-      "kindleUrl": "https://www.amazon.com/dp/B0HJ15LYDY"
+      "kindleUrl": "https://www.amazon.com/dp/B0HJ15LYDY",
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99",
+      "paperbackUrl": null
     },
     {
       "id": "leadership",
@@ -62,7 +72,10 @@
       "coverWidth": 365,
       "coverHeight": 510,
       "alt": "Cover of Leadership, annotated edition, by Jacob Hallenberger",
-      "kindleUrl": "https://www.amazon.com/dp/B0HFP8ZLDG"
+      "kindleUrl": "https://www.amazon.com/dp/B0HFP8ZLDG",
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99",
+      "paperbackUrl": null
     }
   ],
   "comingSoon": [
@@ -77,7 +90,9 @@
       "coverHeight": 480,
       "alt": "Cover of Automobile Repair in the 1920s, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "classic-blacksmithing",
@@ -90,7 +105,9 @@
       "coverHeight": 256,
       "alt": "Cover of Blacksmithing and Forging, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "classic-machine-shop",
@@ -103,7 +120,9 @@
       "coverHeight": 256,
       "alt": "Cover of Machine Shop Practice, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "classic-gas-engines",
@@ -116,7 +135,9 @@
       "coverHeight": 256,
       "alt": "Cover of Gas Engines and Early Tractors, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "classic-welding",
@@ -129,7 +150,9 @@
       "coverHeight": 256,
       "alt": "Cover of Oxy-Acetylene Welding and Brazing, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "classic-woodworking",
@@ -142,7 +165,9 @@
       "coverHeight": 256,
       "alt": "Cover of Hand-Tool Woodworking and Joinery, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     },
     {
       "id": "classic-workshop-formulas",
@@ -154,7 +179,9 @@
       "coverHeight": 256,
       "alt": "Cover of Workshop Formulas and Shop Notes, annotated edition, by Jacob Hallenberger",
       "kindleUrl": null,
-      "paperbackUrl": null
+      "paperbackUrl": null,
+      "kindlePrice": "$12.99",
+      "paperbackPrice": "$34.99"
     }
   ]
 }

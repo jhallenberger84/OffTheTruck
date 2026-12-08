@@ -41,3 +41,12 @@ export function outboundUrl(d: Pick<Deal, "url" | "affiliate_url">) {
     return source;
   }
 }
+
+/**
+ * Adds the Associates tag to a plain Amazon URL (for example the book links on /books,
+ * which are stored untagged in content/books.json). Same rule as outboundUrl: the tag
+ * comes from AMAZON_ASSOCIATE_TAG, non-Amazon URLs are returned unchanged.
+ */
+export function amazonAffiliateUrl(url: string): string {
+  return outboundUrl({ url, affiliate_url: null });
+}

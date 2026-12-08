@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import data from "@/content/books.json";
+import { amazonAffiliateUrl } from "@/lib/affiliate";
 
 const PATH = "/books";
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ type Book = {
   kindleUrl?: string | null;
   kindlePrice?: string;
   paperbackUrl?: string | null;
+  paperbackPrice?: string;
 };
 type ComingBook = Book & { book: number; release: string; covers?: string };
 
@@ -36,8 +38,8 @@ const COMING = data.comingSoon as ComingBook[];
 const FEATURED = LIVE.find((b) => b.featured) ?? LIVE[0];
 const MORE = LIVE.filter((b) => b.id !== FEATURED.id);
 
-// Plain Amazon links (no affiliate tag).
-const AMAZON_REL = "nofollow noopener";
+// Amazon links are affiliate links: tagged via lib/affiliate.ts, marked like the /go links on deal cards.
+const AMAZON_REL = "nofollow sponsored noopener";
 
 function AmazonLinks({ book, big = false }: { book: Book; big?: boolean }) {
   const cls = big
@@ -47,13 +49,13 @@ function AmazonLinks({ book, big = false }: { book: Book; big?: boolean }) {
   return (
     <p className="flex flex-wrap gap-2">
       {book.kindleUrl && (
-        <a className={cls} href={book.kindleUrl} rel={AMAZON_REL} target="_blank">
+        <a className={cls} href={amazonAffiliateUrl(book.kindleUrl)} rel={AMAZON_REL} target="_blank">
           Kindle on Amazon{book.kindlePrice ? ` (${book.kindlePrice})` : ""}
         </a>
       )}
       {book.paperbackUrl && (
-        <a className={cls} href={book.paperbackUrl} rel={AMAZON_REL} target="_blank">
-          Paperback on Amazon
+        <a className={cls} href={amazonAffiliateUrl(book.paperbackUrl)} rel={AMAZON_REL} target="_blank">
+          Paperback on Amazon{book.paperbackPrice ? ` (${book.paperbackPrice})` : ""}
         </a>
       )}
     </p>
@@ -68,6 +70,7 @@ export default function BooksPage() {
         <p className="max-w-2xl">
           These are books that Jacob Hallenberger, who runs Off the Truck and works in automotive repair and management, annotated and published on Amazon KDP. Each one is built from old public-domain manuals, with an original Editor&apos;s Note by Jacob at the start of every chapter.
         </p>
+        <p className="text-xs text-steel-400">Amazon links are affiliate links. As an Amazon Associate I earn from qualifying purchases.</p>
       </header>
 
       <section aria-labelledby="featured" className="rounded-lg border border-shop-700 bg-shop-900 p-4 sm:p-6">
