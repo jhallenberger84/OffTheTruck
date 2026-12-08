@@ -1,0 +1,160 @@
+{
+  "_comment": "Books by Jacob Hallenberger shown on /books. Text comes from /workspace/promo (aplus/*/copy.md and series.md). To add an Amazon link later (for example when a Classic Shop Manual book goes live), set kindleUrl and/or paperbackUrl on that book; the page shows links only when they are set. Use plain https://www.amazon.com/dp/<ASIN> links with no affiliate tag.",
+  "live": [
+    {
+      "id": "vehicle-maintenance",
+      "featured": true,
+      "title": "The US Government's Guide to Vehicle Maintenance (Annotated)",
+      "series": "The US Government's Guide, Book 5",
+      "headline": "How the Army Teaches Vehicle Maintenance, Annotated",
+      "subheadline": "Engines, power trains, brakes, electrical, tires, and recovery",
+      "blurb": "Verbatim text and original cutaways from U.S. military technical and field manuals published between 1945 and 2025, reset in clean type across 21 chapters. Each chapter opens with an original Editor's Note that flags hazards such as asbestos, leaded fuel, and carbon monoxide, and marks period practice that is not current factory procedure. Every chapter cites its source manual by number, title, issuing department, and date.",
+      "cover": "/books/vehicle-maintenance-cover.jpg",
+      "coverWidth": 365,
+      "coverHeight": 510,
+      "banner": "/books/vehicle-maintenance-header.jpg",
+      "bannerWidth": 970,
+      "bannerHeight": 600,
+      "alt": "Cover of Vehicle Maintenance, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": "https://www.amazon.com/dp/B0HTKFKHCZ",
+      "kindlePrice": "$12.99",
+      "paperbackUrl": "https://www.amazon.com/dp/B0HV1DXGV8"
+    },
+    {
+      "id": "field-engineering",
+      "title": "The US Government's Guide to Field Engineering (Annotated)",
+      "series": "The US Government's Guide, Book 4",
+      "subheadline": "Build, rig, dig, and supply water in the field",
+      "cover": "/books/field-engineering-cover.jpg",
+      "coverWidth": 365,
+      "coverHeight": 510,
+      "alt": "Cover of Field Engineering, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": "https://www.amazon.com/dp/B0H75ZHJYN"
+    },
+    {
+      "id": "survival",
+      "title": "The US Government's Guide to Survival (Annotated)",
+      "series": "The US Government's Guide, Book 1",
+      "subheadline": "Shelter, water, fire, first aid, cold weather, and navigation",
+      "cover": "/books/survival-cover.jpg",
+      "coverWidth": 365,
+      "coverHeight": 510,
+      "alt": "Cover of Survival, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": "https://www.amazon.com/dp/B0HHXYYNNR"
+    },
+    {
+      "id": "weapons",
+      "title": "The US Government's Guide to Weapons (Annotated)",
+      "series": "The US Government's Guide, Book 2",
+      "subheadline": "Pistols, rifles, machine guns, shotguns, sniper systems, and bayonets",
+      "cover": "/books/weapons-cover.jpg",
+      "coverWidth": 365,
+      "coverHeight": 510,
+      "alt": "Cover of Weapons, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": "https://www.amazon.com/dp/B0HJ15LYDY"
+    },
+    {
+      "id": "leadership",
+      "title": "The US Government's Guide to Leadership (Annotated)",
+      "series": "The US Government's Guide, Book 3",
+      "subheadline": "Written for leaders of any team",
+      "cover": "/books/leadership-cover.jpg",
+      "coverWidth": 365,
+      "coverHeight": 510,
+      "alt": "Cover of Leadership, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": "https://www.amazon.com/dp/B0HFP8ZLDG"
+    }
+  ],
+  "comingSoon": [
+    {
+      "id": "classic-automobile-repair",
+      "book": 1,
+      "title": "Classic Shop Manual: Automobile Repair in the 1920s (Annotated)",
+      "release": "Dec 12, 2026",
+      "covers": "Engines, carburetors, ignition, axles, brakes, tires",
+      "cover": "/books/classic-automobile-repair-cover.jpg",
+      "coverWidth": 288,
+      "coverHeight": 480,
+      "alt": "Cover of Automobile Repair in the 1920s, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    },
+    {
+      "id": "classic-blacksmithing",
+      "book": 2,
+      "title": "Classic Shop Manual: Blacksmithing and Forging (Annotated)",
+      "release": "Dec 19, 2026",
+      "covers": "Forge, anvil, welds, tool steel, tempering, scroll work",
+      "cover": "/books/classic-blacksmithing-cover.jpg",
+      "coverWidth": 138,
+      "coverHeight": 256,
+      "alt": "Cover of Blacksmithing and Forging, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    },
+    {
+      "id": "classic-machine-shop",
+      "book": 3,
+      "title": "Classic Shop Manual: Machine Shop Practice (Annotated)",
+      "release": "Dec 26, 2026",
+      "covers": "Lathe, milling, threading, gages, heat treatment",
+      "cover": "/books/classic-machine-shop-cover.jpg",
+      "coverWidth": 138,
+      "coverHeight": 256,
+      "alt": "Cover of Machine Shop Practice, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    },
+    {
+      "id": "classic-gas-engines",
+      "book": 4,
+      "title": "Classic Shop Manual: Gas Engines and Early Tractors (Annotated)",
+      "release": "Jan 2, 2027",
+      "covers": "Farm engines, tractors, magnetos, steam traction",
+      "cover": "/books/classic-gas-engines-cover.jpg",
+      "coverWidth": 138,
+      "coverHeight": 256,
+      "alt": "Cover of Gas Engines and Early Tractors, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    },
+    {
+      "id": "classic-welding",
+      "book": 5,
+      "title": "Classic Shop Manual: Oxy-Acetylene Welding and Brazing (Annotated)",
+      "release": "Jan 9, 2027",
+      "covers": "Gas welding, cutting, brazing, cast iron, aluminum",
+      "cover": "/books/classic-welding-cover.jpg",
+      "coverWidth": 138,
+      "coverHeight": 256,
+      "alt": "Cover of Oxy-Acetylene Welding and Brazing, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    },
+    {
+      "id": "classic-woodworking",
+      "book": 6,
+      "title": "Classic Shop Manual: Hand-Tool Woodworking and Joinery (Annotated)",
+      "release": "Jan 16, 2027",
+      "covers": "Hand tools, joinery, sharpening, finishing, furniture",
+      "cover": "/books/classic-woodworking-cover.jpg",
+      "coverWidth": 138,
+      "coverHeight": 256,
+      "alt": "Cover of Hand-Tool Woodworking and Joinery, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    },
+    {
+      "id": "classic-workshop-formulas",
+      "book": 7,
+      "title": "Classic Shop Manual: Workshop Formulas and Shop Notes (Annotated)",
+      "release": "Jan 23, 2027",
+      "cover": "/books/classic-workshop-formulas-cover.jpg",
+      "coverWidth": 138,
+      "coverHeight": 256,
+      "alt": "Cover of Workshop Formulas and Shop Notes, annotated edition, by Jacob Hallenberger",
+      "kindleUrl": null,
+      "paperbackUrl": null
+    }
+  ]
+}

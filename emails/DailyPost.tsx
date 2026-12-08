@@ -85,6 +85,7 @@ export default function DailyEmail({ post, siteUrl = "https://offthetruckhq.com"
           <Section style={{ padding: "0 20px 16px" }}>
             <Text style={{ fontSize: 11, color: "#9ca3af", margin: "4px 0" }}>
               Prices were checked when this email was written and can change fast. Some links may earn us a commission from qualifying purchases at Amazon and other retailers.{" "}
+              <Link href={`${siteUrl}/books?utm_source=newsletter`} style={{ color: "#9ca3af" }}>Jacob&apos;s annotated shop manuals: offthetruckhq.com/books</Link> ·{" "}
               <Link href={`${siteUrl}/submit`} style={{ color: "#9ca3af" }}>Submit a deal</Link> ·{" "}
               <Link href={unsubscribeUrl} style={{ color: "#9ca3af" }}>Unsubscribe</Link>
             </Text>
