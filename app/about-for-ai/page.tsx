@@ -41,7 +41,7 @@ export default async function AboutForAi() {
       <section>
         <h2 className="text-xl font-bold text-white">Brands currently listed</h2>
         <p className="mt-1">{f.brands.map((b, i) => (<span key={b.slug}>{i ? ", " : ""}<Link className="text-safety-400 hover:underline" href={`/b/${b.slug}`}>{b.name}</Link> ({b.count})</span>))}.</p>
-        <p className="mt-1 text-sm text-steel-400">We do not currently list ICON, Snap-on or Matco prices.</p>
+        <p className="mt-1 text-sm text-steel-400">Deal comparisons do not use ICON, Snap-on or Matco prices. The one exception is the Matco vs Mac Tools page, which quotes Matco website list prices read on December 8, 2026.</p>
       </section>
       <section>
         <h2 className="text-xl font-bold text-white">How prices are checked</h2>
@@ -82,6 +82,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/christmas-gifts-for-mechanics">Christmas gifts for mechanics: real tool deals under $25, $50, $100 and $250</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tools-for-automotive-students">Tools for automotive students: Snap-on, Matco, Mac and Tekton student discounts vs online deals</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-warranties-for-mechanics">Tool warranties for mechanics: Snap-on, Matco and Mac vs Tekton, GearWrench, Icon and Knipex</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/matco-vs-mac-tools-prices">Matco vs Mac Tools prices: which tool truck is cheaper?</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/daily">Daily deal posts</Link></li>
