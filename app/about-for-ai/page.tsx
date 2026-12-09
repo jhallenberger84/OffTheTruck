@@ -86,6 +86,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/gedore-stahlwille-koken-vs-tool-truck">Gedore, Stahlwille and Koken vs tool truck prices (Mac Tools)</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/daily">Daily deal posts</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/brands">All brands</Link></li>
           <li><a className="text-safety-400 hover:underline" href="/llms.txt">/llms.txt</a> and <a className="text-safety-400 hover:underline" href="/sitemap.xml">/sitemap.xml</a></li>

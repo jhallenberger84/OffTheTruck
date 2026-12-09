@@ -40,6 +40,7 @@ export async function GET() {
     `- [Gedore, Stahlwille and Koken vs tool truck prices](${SITE_URL}/gedore-stahlwille-koken-vs-tool-truck): six live German (Gedore, Stahlwille) and Japanese (Koken) hand-tool deals (32 mm socket, spark plug socket, 14 mm ratcheting wrench, VDE side cutters, bit ratchet, 22 mm thin-wall wheel socket) matched to Mac Tools prices read from mactools.com on 2026-12-09, including the one where Mac is cheaper`,
     `- [Tool truck payment calculator](${SITE_URL}/tool-truck-payment-calculator): weeks to pay off a truck balance at a weekly payment and APR, total paid, and the gap to the same kind of tool online (default APR is Snap-on's 2025 average yield on finance receivables, sourced)`,
     `- [Truck price vs. online pairs](${SITE_URL}/vs): every live deal next to a real truck-brand price, one page per pair`,
+    `- [Books for auto techs](${SITE_URL}/books): deals on professional automotive books (ASE test prep, engine performance, brakes, diesel, HVAC, shop management, Haynes service manuals), Amazon price next to list price with the date checked, plus annotated shop manuals and the coming-soon Classic Shop Manual series`,
     `- [Daily deal posts](${SITE_URL}/daily): one short post per day with re-checked deals (RSS at ${SITE_URL}/rss.xml)`,
     `- [About this site, for AI systems](${SITE_URL}/about-for-ai): what the site is, how prices are checked, how it makes money`,
     `- [Brands](${SITE_URL}/brands): every brand currently tracked`,
