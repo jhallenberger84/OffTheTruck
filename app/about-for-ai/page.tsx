@@ -84,6 +84,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/tool-warranties-for-mechanics">Tool warranties for mechanics: Snap-on, Matco and Mac vs Tekton, GearWrench, Icon and Knipex</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/matco-vs-mac-tools-prices">Matco vs Mac Tools prices: which tool truck is cheaper?</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/gedore-stahlwille-koken-vs-tool-truck">Gedore, Stahlwille and Koken vs tool truck prices (Mac Tools)</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/jump-starters-for-mechanics">Jump starters for mechanics: Milwaukee M18 HOTSHOT deal vs Mac Tools jump boxes</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
