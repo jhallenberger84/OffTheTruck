@@ -157,6 +157,8 @@ export default async function Home() {
           <DealGrid deals={rest} />
         </section>
       )}
+
+      {rest.length > 0 && <SignupBlock source="home-bottom" />}
     </>
   );
 }
