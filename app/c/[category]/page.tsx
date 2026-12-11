@@ -4,7 +4,7 @@ import { CategoryChips } from "@/components/CategoryChips";
 import { DealGrid, FreshLine } from "@/components/DealCard";
 import { SignupBlock } from "@/components/SignupBlock";
 import { CategoryIcon } from "@/components/Icons";
-import { getActiveDeals } from "@/lib/deals";
+import { getActiveDeals, pctOff } from "@/lib/deals";
 import { CATEGORIES } from "@/lib/site";
 
 export const revalidate = 300;
@@ -22,7 +22,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const c = CATEGORIES.find((x) => x.slug === category);
   if (!c) notFound();
   const all = await getActiveDeals();
-  const deals = all.filter((d) => d.category === c.slug);
+  // Test 22: biggest % off first on category pages (revert: git revert this commit)
+  const deals = all.filter((d) => d.category === c.slug).sort((a, b) => pctOff(b) - pctOff(a));
   return (
     <>
       <section className="relative -mx-4 -mt-5 mb-5 overflow-hidden diamond-plate sm:mx-0 sm:mt-0 sm:rounded-2xl">
@@ -32,7 +33,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           </span>
           <div>
             <h1 className="text-3xl font-black uppercase leading-none tracking-tight text-white text-shadow-hard">{c.name}</h1>
-            <p className="mt-2 text-sm text-steel-300">{c.blurb} {deals.length} live deals.</p>
+            <p className="mt-2 text-sm text-steel-300">{c.blurb} {deals.length} live deals, biggest discount first.</p>
           </div>
         </div>
         <div className="h-2 hazard" aria-hidden />
