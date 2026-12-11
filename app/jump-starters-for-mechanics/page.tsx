@@ -19,13 +19,13 @@ export const metadata: Metadata = {
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-const CHECKED = "December 10, 2026";
+const CHECKED = "December 11, 2026";
 
 /** Mac Tools jump starters, read from each product page on mactools.com (price, features, warranty line) on CHECKED. */
 const MAC_TOOLS = [
-  { sku: "MT5120", url: "https://www.mactools.com/products/mt5120", title: "Mac Tools 12V 900-Amp Ultra-Portable Battery Jump Starter (MT5120)", price: 184.99, what: "900 amps (from the product name), built-in flashlight that pulls out to expose a 12V socket, battery status indicator, overcharge protection" },
-  { sku: "MT5140GR", url: "https://www.mactools.com/products/mt5140gr", title: "Mac Tools 1,700 Peak Amp Jump Starter, Hi-Viz Green (MT5140GR)", price: 349.99, what: "1,700 peak amps, 22 Ah Proformer battery, 46\" #4 AWG cables, built-in charger that takes a standard 110V extension cord, volt gauge, 12V DC socket. The orange, red, pink and purple versions were $354.99 the same day" },
-  { sku: "MT9001", url: "https://www.mactools.com/products/mt9001", title: "Mac Tools Heavy-Duty Impact Resistant Battery Jump Starter (MT9001)", price: 629.99, what: "1,700 peak amps, 360 cold cranking amps, 22 Ah sealed AGM battery, 7' replaceable #4 cables, 400A clamps, digital voltmeter, 12V and USB ports, \"Made in USA with global components\"" },
+  { sku: "MT5120", url: "https://www.mactools.com/products/mt5120", title: "Mac Tools 12V 900-Amp Ultra-Portable Battery Jump Starter (MT5120)", price: 187.99, what: "900 amps (from the product name), built-in flashlight that pulls out to expose a 12V socket, battery status indicator, overcharge protection" },
+  { sku: "MT5140GR", url: "https://www.mactools.com/products/mt5140gr", title: "Mac Tools 1,700 Peak Amp Jump Starter, Hi-Viz Green (MT5140GR)", price: 354.99, what: "1,700 peak amps, 22 Ah Proformer battery, 46\" #4 AWG cables, built-in charger that takes a standard 110V extension cord, volt gauge, 12V DC socket. The orange, red, pink and purple versions were also $354.99" },
+  { sku: "MT9001", url: "https://www.mactools.com/products/mt9001", title: "Mac Tools Heavy-Duty Impact Resistant Battery Jump Starter (MT9001)", price: 639.49, what: "1,700 peak amps, 360 cold cranking amps, 22 Ah sealed AGM battery, 7' replaceable #4 cables, 400A clamps, digital voltmeter, 12V and USB ports, \"Made in USA with global components\"" },
 ];
 
 /** ToolNut's tool-only HOTSHOT listing, read on CHECKED (not a deal in our database; shown for the bundle math). */
