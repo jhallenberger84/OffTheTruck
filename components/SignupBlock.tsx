@@ -18,7 +18,7 @@ export function SignupBlock({ source }: { source: string }) {
             <li>• One short email every day</li>
             <li>• No spam, unsubscribe anytime</li>
           </ul>
-          <SignupForm source={source} />
+          <SignupForm source={source} cta="Send me the 5 deals" />
         </div>
       </div>
     </section>
