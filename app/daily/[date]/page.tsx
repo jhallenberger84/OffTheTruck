@@ -4,6 +4,11 @@ import { dailyLabel, getDailyPost, getDailyPosts, usd } from "@/lib/daily";
 import { SignupBlock } from "@/components/SignupBlock";
 import { ShareBar } from "@/components/ShareBar";
 import { TopSignup } from "@/components/TopSignup";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+// Test 24: show the deal's own product photo (our committed copy only, so it never breaks), linked to /go/<slug>.
+const hasPhoto = (slug: string) => existsSync(join(process.cwd(), "public", "deal-images", `${slug}.jpg`));
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -44,6 +49,12 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
       <div className="mt-6 space-y-3">
         {p.deals.map((d) => (
           <div key={d.slug} className="rounded-lg border border-shop-700 bg-shop-900 p-4">
+            {hasPhoto(d.slug) && (
+              <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" className="mb-3 block overflow-hidden rounded-md bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/deal-images/${d.slug}.jpg`} alt={d.title} width={600} height={450} loading="lazy" className="mx-auto h-auto max-h-56 w-auto max-w-full object-contain" />
+              </a>
+            )}
             <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" className="font-bold text-white underline decoration-safety-500 underline-offset-2">{d.title}</a>
             <p className="mt-1 text-sm text-steel-300">
               <span className="font-mono font-bold text-safety-400">{usd(d.sale_price)}</span> at {d.retailer}
