@@ -47,8 +47,16 @@ def fetch(asin: str) -> str:
         f"https://www.amazon.com/gp/aw/d/{asin}",
         headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", "Cookie": "i18n-prefs=USD"},
     )
-    with urllib.request.urlopen(req, timeout=45) as r:
-        raw = r.read()
+    raw = b""
+    for attempt in range(5):  # Amazon often cuts the response short (IncompleteRead); retry
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                raw = r.read()
+            break
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(3)
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     return raw.decode("utf-8", "ignore")
