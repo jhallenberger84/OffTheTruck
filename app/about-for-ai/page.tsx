@@ -88,6 +88,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/cordless-grease-guns-for-mechanics">Cordless grease guns for mechanics: Milwaukee M18 2646 deal vs Snap-on and Mac Tools prices</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/multimeters-for-mechanics">Multimeters for mechanics: Snap-on, Mac and Matco meter prices vs Klein, Milwaukee and Hazet online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/cordless-ratchets-for-mechanics">Cordless ratchets for mechanics: Snap-on, Mac and Matco prices vs Milwaukee M12 and DeWALT online</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/reciprocating-saws-for-mechanics">Reciprocating saws for mechanics: Hackzall vs Sawzall vs DeWALT prices, and what Snap-on and Mac charge</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
