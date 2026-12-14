@@ -29,12 +29,20 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
 export default async function DailyPostPage({ params }: { params: Promise<{ date: string }> }) {
   const p = getDailyPost((await params).date);
   if (!p) notFound();
+  // Test 25: older posts (often shared on Facebook) point readers to the newest list, since old prices may have ended.
+  const latest = getDailyPosts()[0];
   return (
     <article className="mx-auto max-w-2xl">
       <p className="text-xs font-bold uppercase tracking-widest text-steel-400">
         <Link href="/daily" className="hover:text-white">Daily deals</Link> · {dailyLabel(p.date)}
       </p>
       <h1 className="mt-1 text-3xl font-black leading-tight text-white">{p.subject}</h1>
+      {latest && latest.date !== p.date && (
+        <Link href={"/daily/" + latest.date} className="mt-3 block rounded-md border border-safety-500 bg-shop-900 px-3 py-2 text-sm text-steel-300 hover:border-safety-400">
+          This list is from {dailyLabel(p.date)}, so some of these prices may have ended.{" "}
+          <span className="font-bold text-safety-400">See the newest list ({dailyLabel(latest.date)}) →</span>
+        </Link>
+      )}
       <div className="mt-4">
         <TopSignup source={`daily-top-${p.date}`} />
       </div>
