@@ -4,6 +4,8 @@ import { dailyLabel, getDailyPost, getDailyPosts, usd } from "@/lib/daily";
 import { SignupBlock } from "@/components/SignupBlock";
 import { ShareBar } from "@/components/ShareBar";
 import { TopSignup } from "@/components/TopSignup";
+import { DealCard } from "@/components/DealCard";
+import { getActiveDeals } from "@/lib/deals";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -11,6 +13,7 @@ import { join } from "node:path";
 const hasPhoto = (slug: string) => existsSync(join(process.cwd(), "public", "deal-images", `${slug}.jpg`));
 
 export const dynamicParams = false;
+export const revalidate = 300;
 export function generateStaticParams() {
   return getDailyPosts().map((p) => ({ date: p.date }));
 }
@@ -31,6 +34,9 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
   if (!p) notFound();
   // Test 25: older posts (often shared on Facebook) point readers to the newest list, since old prices may have ended.
   const latest = getDailyPosts()[0];
+  // Test 26: show 6 live deals (site ranking, minus this post's own) under the post, so visitors from old shared posts see current prices.
+  const postSlugs = new Set(p.deals.map((d) => d.slug));
+  const liveNow = (await getActiveDeals().catch(() => [])).filter((d) => !postSlugs.has(d.slug)).slice(0, 6);
   return (
     <article className="mx-auto max-w-2xl">
       <p className="text-xs font-bold uppercase tracking-widest text-steel-400">
@@ -80,6 +86,14 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
         ))}
       </div>
       <ShareBar path={`/daily/${p.date}`} text={p.subject} source={`daily-${p.date}`} />
+      {liveNow.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 text-xl font-black uppercase tracking-tight text-white">
+            Live deals <span className="text-safety-500">right now</span>
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">{liveNow.map((d) => <DealCard key={d.slug} d={d} />)}</div>
+        </section>
+      )}
       <p className="mt-6 text-sm"><Link href="/" className="font-semibold text-safety-400 hover:underline">See all deals on Off the Truck →</Link></p>
       <SignupBlock source={`daily-${p.date}`} />
     </article>
