@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DealGrid, FreshLine } from "@/components/DealCard";
 import { SignupBlock } from "@/components/SignupBlock";
-import { getActiveDeals } from "@/lib/deals";
+import { getActiveDeals, pctOff } from "@/lib/deals";
 import { brandColor } from "@/lib/brands";
 import { brandSlug } from "@/lib/site";
 
@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
 }
 export default async function BrandPage({ params }: { params: Promise<{ brand: string }> }) {
   const { brand } = await params;
-  const deals = (await getActiveDeals()).filter((d) => brandSlug(d.brand) === brand);
+  // Test 27: biggest % off first on brand pages (revert: git revert this commit)
+  const deals = (await getActiveDeals()).filter((d) => brandSlug(d.brand) === brand).sort((a, b) => pctOff(b) - pctOff(a));
   if (!deals.length) notFound();
   return (
     <>
@@ -24,7 +25,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
           <span className="inline-block rounded-sm px-4 py-2 text-2xl font-black uppercase tracking-wider ring-2 ring-black/50" style={{ background: brandColor(brand).bg, color: brandColor(brand).fg }}>
             {deals[0].brand}
           </span>
-          <p className="mt-3 text-sm text-steel-300">{deals.length} live {deals.length === 1 ? "deal" : "deals"} on {deals[0].brand} right now.</p>
+          <p className="mt-3 text-sm text-steel-300">{deals.length} live {deals.length === 1 ? "deal" : "deals"} on {deals[0].brand} right now, biggest discount first.</p>
           <h1 className="sr-only">{deals[0].brand} deals</h1>
         </div>
         <div className="h-2 hazard" aria-hidden />
