@@ -130,12 +130,12 @@ export function DealCard({ d, rank }: { d: Deal; rank?: number }) {
         ) : null}
         <TruckCompare d={d} />
         {d.notes ? <p className="mt-2 text-xs text-steel-400">{d.notes}</p> : null}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs text-steel-400">
+        <div className="mt-auto flex flex-col gap-2 pt-4 text-xs text-steel-400">
           <span>
             <span className="font-semibold text-steel-300">{d.retailer}</span> · checked {checked(d.checked_at)}
           </span>
-          <a href={`/go/${d.slug}`} rel="nofollow sponsored noopener" target="_blank" className="inline-flex shrink-0 items-center gap-1 rounded-md bg-safety-500 px-3 py-2 text-sm font-black uppercase tracking-wide text-black hover:bg-safety-400">
-            Check price <ArrowIcon className="h-4 w-4" />
+          <a href={`/go/${d.slug}`} rel="nofollow sponsored noopener" target="_blank" className="inline-flex w-full items-center justify-center gap-1 rounded-md bg-safety-500 px-3 py-2.5 text-sm font-black uppercase tracking-wide text-black hover:bg-safety-400">
+            Check price at {d.retailer} <ArrowIcon className="h-4 w-4" />
           </a>
         </div>
       </div>
