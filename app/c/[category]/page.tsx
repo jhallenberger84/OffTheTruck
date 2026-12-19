@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CategoryChips } from "@/components/CategoryChips";
 import { DealGrid, FreshLine } from "@/components/DealCard";
 import { SignupBlock } from "@/components/SignupBlock";
+import { TopSignup } from "@/components/TopSignup";
 import { CategoryIcon } from "@/components/Icons";
 import { getActiveDeals, pctOff } from "@/lib/deals";
 import { CATEGORIES } from "@/lib/site";
@@ -27,13 +28,19 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   return (
     <>
       <section className="relative -mx-4 -mt-5 mb-5 overflow-hidden diamond-plate sm:mx-0 sm:mt-0 sm:rounded-2xl">
-        <div className="flex items-center gap-4 px-5 py-6 sm:px-8">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-safety-500 text-black ring-4 ring-black/60">
-            <CategoryIcon slug={c.slug} className="h-10 w-10" />
-          </span>
-          <div>
-            <h1 className="text-3xl font-black uppercase leading-none tracking-tight text-white text-shadow-hard">{c.name}</h1>
-            <p className="mt-2 text-sm text-steel-300">{c.blurb} {deals.length} live deals, biggest discount first.</p>
+        <div className="px-5 py-6 sm:px-8">
+          <div className="flex items-center gap-4">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-safety-500 text-black ring-4 ring-black/60">
+              <CategoryIcon slug={c.slug} className="h-10 w-10" />
+            </span>
+            <div>
+              <h1 className="text-3xl font-black uppercase leading-none tracking-tight text-white text-shadow-hard">{c.name}</h1>
+              <p className="mt-2 text-sm text-steel-300">{c.blurb} {deals.length} live deals, biggest discount first.</p>
+            </div>
+          </div>
+          {/* Test 30: top email signup box on brand and category pages (revert: git revert this commit) */}
+          <div className="mt-4">
+            <TopSignup source={`category-${c.slug}-top`.slice(0, 40)} />
           </div>
         </div>
         <div className="h-2 hazard" aria-hidden />

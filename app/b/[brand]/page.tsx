@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DealGrid, FreshLine } from "@/components/DealCard";
 import { SignupBlock } from "@/components/SignupBlock";
+import { TopSignup } from "@/components/TopSignup";
 import { getActiveDeals, pctOff } from "@/lib/deals";
 import { brandColor } from "@/lib/brands";
 import { brandSlug } from "@/lib/site";
@@ -26,6 +27,10 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             {deals[0].brand}
           </span>
           <p className="mt-3 text-sm text-steel-300">{deals.length} live {deals.length === 1 ? "deal" : "deals"} on {deals[0].brand} right now, biggest discount first.</p>
+          {/* Test 30: top email signup box on brand and category pages (revert: git revert this commit) */}
+          <div className="mt-4">
+            <TopSignup source={`brand-${brand}-top`.slice(0, 40)} />
+          </div>
           <h1 className="sr-only">{deals[0].brand} deals</h1>
         </div>
         <div className="h-2 hazard" aria-hidden />
