@@ -50,6 +50,7 @@ type BookDeal = {
 
 const LIVE = data.live as Book[];
 const COMING = data.comingSoon as ComingBook[];
+const CLASSIC = ((data as { classicShopManual?: Book[] }).classicShopManual ?? []) as Book[];
 const FEATURED = LIVE.find((b) => b.featured) ?? LIVE[0];
 const MORE = LIVE.filter((b) => b.id !== FEATURED.id);
 
@@ -179,6 +180,34 @@ export default function BooksPage() {
           These are independent compilations of public-domain U.S. Government works. They are not published, endorsed, or authorized by any government agency.
         </p>
       </section>
+
+      {CLASSIC.length > 0 && (
+        <section aria-labelledby="classic">
+          <h2 id="classic" className="mb-4 text-2xl font-black text-white">The Classic Shop Manual</h2>
+          {CLASSIC.map((b) => (
+            <div key={b.id} className="rounded-lg border border-shop-700 bg-shop-900 p-4 sm:p-6">
+              <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] md:items-center">
+                <img
+                  src={b.cover}
+                  alt={b.alt}
+                  width={b.coverWidth}
+                  height={b.coverHeight}
+                  decoding="async"
+                  className="mx-auto h-auto w-full max-w-[280px] rounded-md border border-shop-700"
+                />
+                <div className="space-y-3">
+                  {b.series && <p className="text-xs uppercase tracking-wide text-steel-400">{b.series}</p>}
+                  <h3 className="text-2xl font-black leading-tight text-white">{b.title}</h3>
+                  {b.subheadline && <p className="font-semibold text-steel-300">{b.subheadline}</p>}
+                  {b.blurb && <p className="text-sm leading-relaxed">{b.blurb}</p>}
+                  <p className="text-sm font-bold text-green-400">Available now</p>
+                  <AmazonLinks book={b} big />
+                </div>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section aria-labelledby="deals">
         <h2 id="deals" className="mb-2 text-2xl font-black text-white">Book deals</h2>

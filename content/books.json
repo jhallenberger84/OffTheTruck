@@ -1,5 +1,5 @@
 {
-  "_comment": "Books shown on /books (Books for auto techs). 'live' and 'comingSoon' are the site owner's own books, listed first with no label. 'deals' are professional automotive books from other publishers that are discounted on Amazon, sorted on the page by percent off list. Amazon links are stored plain (no tag); app/books/page.tsx adds the Associates tag at render time through amazonAffiliateUrl() in lib/affiliate.ts (AMAZON_ASSOCIATE_TAG). Refresh steps for 'deals': scripts/book-deals-refresh.md (helper: scripts/check-book-prices.py). To add an Amazon link for a coming-soon series book, set kindleUrl and/or paperbackUrl; the page shows a button with its price only when the link is set.",
+  "_comment": "Books shown on /books (Books for auto techs). 'live', 'classicShopManual' and 'comingSoon' are the site owner's own books, listed first with no label. 'deals' are professional automotive books from other publishers that are discounted on Amazon, sorted on the page by percent off list. Amazon links are stored plain (no tag); app/books/page.tsx adds the Associates tag at render time through amazonAffiliateUrl() in lib/affiliate.ts (AMAZON_ASSOCIATE_TAG). Refresh steps for 'deals': scripts/book-deals-refresh.md (helper: scripts/check-book-prices.py). To add an Amazon link for a coming-soon series book, set kindleUrl and/or paperbackUrl; the page shows a button with its price only when the link is set.",
   "live": [
     {
       "id": "vehicle-maintenance",
@@ -78,22 +78,24 @@
       "paperbackUrl": null
     }
   ],
-  "comingSoon": [
+  "classicShopManual": [
     {
       "id": "classic-automobile-repair",
-      "book": 1,
       "title": "Classic Shop Manual: Automobile Repair in the 1920s (Annotated)",
-      "release": "Dec 12, 2026",
-      "covers": "Engines, carburetors, ignition, axles, brakes, tires",
+      "series": "The Classic Shop Manual, Book 1",
+      "subheadline": "Engines, carburetors, ignition, axles, brakes, and tires",
+      "blurb": "An annotated edition of a 1920 automobile shop manual, with the original text and diagrams reset in clean type across 21 chapters. Chapters cover engines, valves and timing, carburetors, magnetos, batteries and starters, clutches and gearsets, rear axles and brakes, and tires. Each chapter opens with an original Editor's Note that explains period terms and flags hazards. A historical reference, not a modern service manual.",
       "cover": "/books/classic-automobile-repair-cover.jpg",
-      "coverWidth": 288,
-      "coverHeight": 480,
-      "alt": "Cover of Automobile Repair in the 1920s, annotated edition",
-      "kindleUrl": null,
-      "paperbackUrl": null,
+      "coverWidth": 600,
+      "coverHeight": 960,
+      "alt": "Cover of Classic Shop Manual: Automobile Repair in the 1920s, annotated edition",
+      "kindleUrl": "https://www.amazon.com/dp/B0HTK7N825",
       "kindlePrice": "$12.99",
+      "paperbackUrl": "https://www.amazon.com/dp/B0HVWQFYDX",
       "paperbackPrice": "$34.99"
-    },
+    }
+  ],
+  "comingSoon": [
     {
       "id": "classic-blacksmithing",
       "book": 2,
