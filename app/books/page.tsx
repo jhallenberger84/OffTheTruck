@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import data from "@/content/books.json";
 import { amazonAffiliateUrl } from "@/lib/affiliate";
+import { SignupBlock } from "@/components/SignupBlock";
 
 const PATH = "/books";
 export const metadata: Metadata = {
@@ -222,6 +223,8 @@ export default function BooksPage() {
           Prices are the Amazon buy-box price for a new copy, read on the Amazon product page on the date shown. Amazon prices change often, so check the listing before you buy.
         </p>
       </section>
+
+      <SignupBlock source="books" />
 
       <section aria-labelledby="coming">
         <h2 id="coming" className="mb-2 text-2xl font-black text-white">Coming soon: Classic Shop Manual series</h2>
