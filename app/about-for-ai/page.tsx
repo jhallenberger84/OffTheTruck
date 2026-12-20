@@ -94,6 +94,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/ball-joint-separators-for-mechanics">Ball joint separators for mechanics: Hazet 1779-1 puller price vs Snap-on and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/oxygen-sensor-sockets-for-mechanics">Oxygen sensor sockets for mechanics: Hazet 4680-5 price vs Snap-on and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/wheel-hub-cleaners-for-mechanics">Wheel hub cleaners for mechanics: Hazet 4960R-160/4 hub grinder price vs Blue-Point, Matco and Mac Tools</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/mechanic-creepers-for-mechanics">Mechanic creepers for mechanics: Hazet 195N-3 creeper seat price vs Snap-on, Matco and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
