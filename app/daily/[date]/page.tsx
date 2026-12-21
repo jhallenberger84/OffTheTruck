@@ -80,6 +80,15 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
                 <span className="font-mono">{usd(d.truck_price)}</span>
               </p>
             )}
+            {d.truck_price && d.truck_brand && d.truck_price > d.sale_price ? (
+              <p className="mt-2 inline-block rounded bg-safety-500 px-2 py-0.5 text-xs font-black text-black">
+                Save {usd(d.truck_price - d.sale_price)} ({Math.round(((d.truck_price - d.sale_price) / d.truck_price) * 100)}%) vs. {d.truck_brand}
+              </p>
+            ) : d.list_price && d.list_price > d.sale_price ? (
+              <p className="mt-1.5 text-sm font-bold text-green-400">
+                Save {usd(d.list_price - d.sale_price)} ({Math.round(((d.list_price - d.sale_price) / d.list_price) * 100)}% off)
+              </p>
+            ) : null}
             <p className="mt-1 text-xs text-steel-400">Prices checked {new Date(d.checked_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })} CT. They can change fast.</p>
             <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" className="mt-3 block w-full rounded-md bg-safety-500 px-3 py-2 text-center text-sm font-bold text-black hover:bg-safety-400">Check price at {d.retailer} →</a>
           </div>
