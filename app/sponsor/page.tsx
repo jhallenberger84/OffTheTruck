@@ -27,7 +27,7 @@ export default async function Sponsor() {
   const cells = stats?.db
     ? [
         ["Email subscribers", real(stats.subscribers, TEST.subscribers)],
-        ["Pageviews since launch (Nov 19, 2026)", real(stats.pageviews30d, TEST.pageviews)],
+        ["Pageviews since launch (Nov 19, 2026)", real(stats.pageviewsAllTime, TEST.pageviews)],
         ...(shownClicks !== null ? [["Deal clicks from real visitors", fmt(shownClicks)] as [string, string]] : []),
         ["Live deals tracked", fmt(stats.liveDeals)],
       ]
