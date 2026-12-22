@@ -93,24 +93,24 @@
       "kindlePrice": "$12.99",
       "paperbackUrl": "https://www.amazon.com/dp/B0HVWQFYDX",
       "paperbackPrice": "$34.99"
+    },
+    {
+      "id": "classic-blacksmithing",
+      "title": "Classic Shop Manual: Blacksmithing and Forging (Annotated)",
+      "series": "The Classic Shop Manual, Book 2",
+      "subheadline": "Forge, anvil, welds, tool steel, tempering, and scroll work",
+      "blurb": "An annotated edition of classic American forging texts, with word-for-word text and original drawings from the 1906 International Correspondence Schools forging course, M. T. Richardson's Practical Blacksmithing (1889–1891), and William L. Ilgen's Forge Work (1912), reset in clean type across 18 chapters. Chapters cover forges and fires, the anvil and the smith's tools, hammer blows and welds, tool steel and tool dressing, hardening and tempering, tongs, power hammers, and scroll work. Each chapter opens with an original Editor's Note that explains terms and flags hazards. A historical record of shop practice, not a modern safety manual.",
+      "cover": "/books/classic-blacksmithing-cover.jpg",
+      "coverWidth": 1000,
+      "coverHeight": 1293,
+      "alt": "Cover of Classic Shop Manual: Blacksmithing and Forging, annotated edition",
+      "kindleUrl": "https://www.amazon.com/dp/B0HVBFSWZB",
+      "kindlePrice": "$12.99",
+      "paperbackUrl": "https://www.amazon.com/dp/B0HWZ9253K",
+      "paperbackPrice": "$34.99"
     }
   ],
   "comingSoon": [
-    {
-      "id": "classic-blacksmithing",
-      "book": 2,
-      "title": "Classic Shop Manual: Blacksmithing and Forging (Annotated)",
-      "release": "Dec 19, 2026",
-      "covers": "Forge, anvil, welds, tool steel, tempering, scroll work",
-      "cover": "/books/classic-blacksmithing-cover.jpg",
-      "coverWidth": 138,
-      "coverHeight": 256,
-      "alt": "Cover of Blacksmithing and Forging, annotated edition",
-      "kindleUrl": null,
-      "paperbackUrl": null,
-      "kindlePrice": "$12.99",
-      "paperbackPrice": "$34.99"
-    },
     {
       "id": "classic-machine-shop",
       "book": 3,
