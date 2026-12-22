@@ -64,12 +64,12 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
         {p.deals.map((d) => (
           <div key={d.slug} className="rounded-lg border border-shop-700 bg-shop-900 p-4">
             {hasPhoto(d.slug) && (
-              <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" className="mb-3 block overflow-hidden rounded-md bg-white">
+              <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" target="_blank" className="mb-3 block overflow-hidden rounded-md bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/deal-images/${d.slug}.jpg`} alt={d.title} width={600} height={450} loading="lazy" className="mx-auto h-auto max-h-56 w-auto max-w-full object-contain" />
               </a>
             )}
-            <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" className="font-bold text-white underline decoration-safety-500 underline-offset-2">{d.title}</a>
+            <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" target="_blank" className="font-bold text-white underline decoration-safety-500 underline-offset-2">{d.title}</a>
             <p className="mt-1 text-sm text-steel-300">
               <span className="font-mono font-bold text-safety-400">{usd(d.sale_price)}</span> at {d.retailer}
               {d.list_price ? ` (list ${usd(d.list_price)})` : ""}
@@ -90,7 +90,7 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
               </p>
             ) : null}
             <p className="mt-1 text-xs text-steel-400">Prices checked {new Date(d.checked_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })} CT. They can change fast.</p>
-            <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" className="mt-3 block w-full rounded-md bg-safety-500 px-3 py-2 text-center text-sm font-bold text-black hover:bg-safety-400">Check price at {d.retailer} →</a>
+            <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" target="_blank" className="mt-3 block w-full rounded-md bg-safety-500 px-3 py-2 text-center text-sm font-bold text-black hover:bg-safety-400">Check price at {d.retailer} →</a>
           </div>
         ))}
       </div>
