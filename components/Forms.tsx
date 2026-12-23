@@ -46,7 +46,7 @@ export function SignupForm({ source = "site", compact = false, cta = "Get the da
   return (
     <form onSubmit={onSubmit} className="space-y-2">
       <div className={compact ? "flex gap-2" : "flex flex-col gap-2 sm:flex-row"}>
-        <input name="email" type="email" required placeholder="you@shop.com" className={input} aria-label="Email address" />
+        <input name="email" type="email" required autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder="you@shop.com" className={input} aria-label="Email address" />
         <input type="hidden" name="source" value={source} />
         <Honeypot />
         <button disabled={state.status === "sending"} className="shrink-0 rounded-md bg-safety-500 px-4 py-2 font-bold text-black hover:bg-safety-400 disabled:opacity-60">
