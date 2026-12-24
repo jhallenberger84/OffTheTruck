@@ -98,6 +98,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/snap-ring-pliers-for-mechanics">Snap ring pliers for mechanics: Knipex, Milwaukee and Astro circlip pliers prices vs Snap-on, Matco and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/air-ratchets-for-mechanics">Air ratchets for mechanics: Hazet 9021P-2 mini air ratchet price vs Snap-on, Matco and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/lug-nut-sockets-for-mechanics">Lug nut sockets for mechanics: Hazet and Koken wheel socket prices vs Blue-Point, Matco and Mac Tools</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/hazet-torque-wrenches-for-mechanics">Hazet torque wrenches for mechanics: hex-bit, insert and ratchet-head prices vs Snap-on, Matco and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
