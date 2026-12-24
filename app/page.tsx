@@ -48,7 +48,7 @@ export default async function Home() {
               Know the price <span className="text-safety-500">before the truck</span> pulls up.
             </h1>
             <p className="mt-4 max-w-xl text-base text-steel-300">
-              {deals.length} live deals on GearWrench, Milwaukee, DeWALT, Tekton, Knipex, Wera and more, with the truck-brand price when there&apos;s a fair match. Last checked {when}.
+              {deals.length} live deals<span className="hidden sm:inline"> on GearWrench, Milwaukee, DeWALT, Tekton, Knipex, Wera and more</span>, with the truck-brand price when there&apos;s a fair match. Last checked {when}.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={fresh.length > 0 ? "#new" : "#deals"} className="rounded-md bg-safety-500 px-5 py-3 text-sm font-black uppercase tracking-wide text-black shadow-lg shadow-black/40 hover:bg-safety-400">See today&apos;s {deals.length} deals &darr;</a>
