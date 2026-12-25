@@ -56,6 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/air-ratchets-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/lug-nut-sockets-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/hazet-torque-wrenches-for-mechanics`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/insulated-wrenches-for-ev-hybrid-work`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/tool-truck-payment-calculator`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/vs`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     ...pairs.map((p) => ({ url: `${SITE_URL}/vs/${p.slug}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.6 })),
