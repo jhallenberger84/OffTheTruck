@@ -49,6 +49,12 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
           <span className="font-bold text-safety-400">See the newest list ({dailyLabel(latest.date)}) →</span>
         </Link>
       )}
+      {/* Test 36: jump straight to the deal cards (Facebook visitors land here wanting the deal, not the write-up). */}
+      {p.deals.length > 0 && (
+        <a href="#deals" className="mt-3 inline-block rounded-md bg-safety-500 px-4 py-2 text-sm font-black uppercase tracking-wide text-black hover:bg-safety-400">
+          Jump to the {p.deals.length === 1 ? "deal" : `${p.deals.length} deals`} &darr;
+        </a>
+      )}
       <div className="mt-4">
         <TopSignup source={`daily-top-${p.date}`} />
       </div>
@@ -60,7 +66,7 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
       <div className="mt-4 space-y-3 text-steel-300">
         {p.body.map((para, i) => <p key={i}>{para}</p>)}
       </div>
-      <div className="mt-6 space-y-3">
+      <div id="deals" className="mt-6 scroll-mt-28 space-y-3">
         {p.deals.map((d) => (
           <div key={d.slug} className="rounded-lg border border-shop-700 bg-shop-900 p-4">
             {hasPhoto(d.slug) && (
