@@ -36,7 +36,8 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
   const latest = getDailyPosts()[0];
   // Test 26: show 6 live deals (site ranking, minus this post's own) under the post, so visitors from old shared posts see current prices.
   const postSlugs = new Set(p.deals.map((d) => d.slug));
-  const liveNow = (await getActiveDeals().catch(() => [])).filter((d) => !postSlugs.has(d.slug)).slice(0, 6);
+  const allLive = await getActiveDeals().catch(() => []);
+  const liveNow = allLive.filter((d) => !postSlugs.has(d.slug)).slice(0, 6);
   return (
     <article className="mx-auto max-w-2xl">
       <p className="text-xs font-bold uppercase tracking-widest text-steel-400">
@@ -109,7 +110,10 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
           <div className="grid gap-4 sm:grid-cols-2">{liveNow.map((d) => <DealCard key={d.slug} d={d} />)}</div>
         </section>
       )}
-      <p className="mt-6 text-sm"><Link href="/" className="font-semibold text-safety-400 hover:underline">See all deals on Off the Truck →</Link></p>
+      {/* Test 38: the end-of-post link is a full-width button with the live deal count. */}
+      <Link href="/" className="mt-6 block w-full rounded-md border border-safety-500 px-3 py-2 text-center text-sm font-bold text-safety-400 hover:bg-shop-900">
+        {allLive.length > 0 ? `See all ${allLive.length} live deals →` : "See all deals on Off the Truck →"}
+      </Link>
       <SignupBlock source={`daily-${p.date}`} />
     </article>
   );
