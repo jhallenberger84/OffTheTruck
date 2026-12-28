@@ -108,24 +108,24 @@
       "kindlePrice": "$12.99",
       "paperbackUrl": "https://www.amazon.com/dp/B0HWZ9253K",
       "paperbackPrice": "$34.99"
+    },
+    {
+      "id": "classic-machine-shop",
+      "title": "Classic Shop Manual: Machine Shop Practice (Annotated)",
+      "series": "The Classic Shop Manual, Book 3",
+      "subheadline": "Lathe, milling, threading, gages, and heat treatment",
+      "blurb": "An annotated edition of 1914 machine-shop texts, with word-for-word text and original drawings from a 1914 correspondence-school machine-shop course and the first edition of Machinery's Handbook (1914), reset in clean new type across 17 chapters. Chapters cover bench and vise work, scraping and laying out, measuring and gages, tapers and fits, the drill press, boring mills, the engine lathe, tool grinding, threading, turret lathes, milling, grinding, jigs and fixtures, heat treatment, and hardness testing. Each chapter opens with an original Editor's Note that explains terms and flags hazards. A historical record of shop practice, not a current machining reference.",
+      "cover": "/books/classic-machine-shop-cover.jpg",
+      "coverWidth": 1000,
+      "coverHeight": 1293,
+      "alt": "Cover of Classic Shop Manual: Machine Shop Practice, annotated edition",
+      "kindleUrl": "https://www.amazon.com/dp/B0HV58B397",
+      "kindlePrice": "$12.99",
+      "paperbackUrl": "https://www.amazon.com/dp/B0HXY3NFGM",
+      "paperbackPrice": "$34.99"
     }
   ],
   "comingSoon": [
-    {
-      "id": "classic-machine-shop",
-      "book": 3,
-      "title": "Classic Shop Manual: Machine Shop Practice (Annotated)",
-      "release": "Dec 26, 2026",
-      "covers": "Lathe, milling, threading, gages, heat treatment",
-      "cover": "/books/classic-machine-shop-cover.jpg",
-      "coverWidth": 138,
-      "coverHeight": 256,
-      "alt": "Cover of Machine Shop Practice, annotated edition",
-      "kindleUrl": null,
-      "paperbackUrl": null,
-      "kindlePrice": "$12.99",
-      "paperbackPrice": "$34.99"
-    },
     {
       "id": "classic-gas-engines",
       "book": 4,
