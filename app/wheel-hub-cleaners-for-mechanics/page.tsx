@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a wheel hub cleaning tool cost online vs on the truck? The live Hazet 4960R-160/4 wheel hub grinder deal next to Blue-Point hub scrubbers (ATHUBSCRUB, ATHUBSCRUBKIT and replacement pads), Matco hub and backing plate cleaners (SCS7EX15, SCS7EX23) and the HR14K hub and rotor polisher kit, and Mac Tools' STLSC-SET wheel stud cleaning kit. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

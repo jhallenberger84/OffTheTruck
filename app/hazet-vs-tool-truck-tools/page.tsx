@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Live Hazet deals (90-tooth ratchets, click torque wrench, air impact, multimeter, creeper) with prices checked on the seller's page, matched to Mac Tools prices read from mactools.com, plus what Hazet's warranty says about ratchet internals.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

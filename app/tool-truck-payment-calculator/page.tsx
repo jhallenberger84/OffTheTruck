@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Put in the truck price, your weekly payment and the rate. See how many weeks it takes, the total you pay, and what the same kind of tool costs online today.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "website" },
 };
 
 // Snap-on Inc. Form 10-K for fiscal 2025: average yield on finance receivables, 2025 (same source as /tool-truck-vs-online-prices).

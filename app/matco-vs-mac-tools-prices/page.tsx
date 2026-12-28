@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Seven everyday tools priced on matcotools.com and mactools.com the same day (3/8\" and 1/2\" ratchets, groove-joint pliers, 1/2\" torque wrench, metric wrench set, multimeter, creeper), next to the closest live online deal.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

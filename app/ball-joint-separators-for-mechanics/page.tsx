@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a ball joint / tie rod separator cost online vs on the truck? The live Hazet 1779-1 screw-type ball joint puller deal next to Snap-on's A200, A201, A203, A204 pickle forks and PHG94B air hammer fork, Mac Tools' AH122P wedge bit and FE6295A front end set, plus Snap-on CJ82B vs Mac PA301 pitman arm pullers. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

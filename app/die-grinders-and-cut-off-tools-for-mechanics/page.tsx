@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Cordless or air die grinder? Live DeWALT ATOMIC die grinder, Milwaukee M12 FUEL cut-off and DeWALT 4-1/2\" grinder deals next to Mac Tools air die grinder, cut-off tool and grinder prices read from mactools.com, with what's in the box and the warranty line from each page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

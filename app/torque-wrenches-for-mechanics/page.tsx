@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is a truck torque wrench worth $420 to $485? Live Tekton and Wera torque wrench deals next to Mac Tools split beam, micrometer and LCD torque wrench prices from mactools.com, plus warranty and calibration terms from each brand's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

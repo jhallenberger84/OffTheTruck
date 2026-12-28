@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is a cordless grease gun worth it, and which one? Live Milwaukee M18 2646-20 grease gun deal prices next to ToolNut's tool-only Milwaukee and DeWALT prices, Snap-on's 18 V grease gun from shop.snapon.com and Mac Tools grease guns from mactools.com, with pressure, hose length and the warranty line from each page, plus the free-battery bundle math.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

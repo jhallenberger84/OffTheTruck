@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a mechanic's creeper cost online vs on the truck? The live Hazet 195N-3 creeper (converts from a seat to a creeper) next to Snap-on creepers and creeper seats (JCW62BL, JCW67BL, JCW80ABL, JCWDCCBL), Matco creepers and creeper seats (SEC6, MCR3, LOWCZ450A, MTCV6ADJ, CSS2N1) and Mac Tools creepers (CR921, CR400SPI, CR3000Z, CR189VR). Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

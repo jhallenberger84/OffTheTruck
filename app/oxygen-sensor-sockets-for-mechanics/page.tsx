@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does an oxygen sensor (O2 sensor) socket cost online vs on the truck? The live Hazet 4680-5 22 mm lambda probe socket deal next to Snap-on and Blue-Point 22 mm / 7/8\" sensor sockets and wrenches (S6176, YA9385, EMSM1222, YA6675B, SWR2 and more) and Mac Tools oxygen sensor sockets and wrenches (SC1531, OSW110, OSW106, OSW390 and more). Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

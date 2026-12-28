@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a recip saw for exhaust, brackets and seized hardware cost? Live Milwaukee Hackzall, Super Sawzall and DeWALT recip saw deals, Milwaukee M12/M18 and DeWALT 12V/20V prices at ToolNut, and the Snap-on CTRS8850A cordless saw and Mac Tools air saws from each maker's own site, with stroke, SPM and the warranty line from every page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

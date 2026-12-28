@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is a $265 truck nut driver set or a $200 screwdriver set worth it? Live screwdriver, bit, bit ratchet and nut driver deals (Wera, Tekton, Gedore, Milwaukee) next to Mac Tools set prices read from mactools.com, plus what each warranty says about bits.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

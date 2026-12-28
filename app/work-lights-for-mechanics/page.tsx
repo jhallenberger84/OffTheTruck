@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is a $130 truck work light or a $380 underhood light worth it? Live Milwaukee ROVER and DeWALT work light deals next to Mac Tools work light and underhood light prices read from mactools.com, with lumens, battery and warranty from each page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a good automotive multimeter cost? Snap-on EEDM503D/504F/525F, Mac Tools EM112/EM720T/EM730/EM930 and Matco MD251/MDDMM300 prices from each maker's own site, next to Klein and Milwaukee meters at ToolNut and live multimeter deals, with true RMS, CAT rating and the warranty line from every page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

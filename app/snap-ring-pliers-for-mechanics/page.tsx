@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What do snap ring (circlip) pliers cost online vs on the truck? The live snap ring plier deals (Knipex 46 11 A0 and 45-degree internal circlip pliers, Astro Pneumatic 94222 4-piece set, Milwaukee 48-22-6539 9-piece set) next to Snap-on snap ring plier sets (SRPCR105, SRPCR107, SRPCR112, SRP400B), Matco sets (MST49025F, SMSTP6B, SPRC3A, SPRS12SP, MST1225B, SPRIE8) and Mac Tools sets and pliers (PR2K, PK4Q, SRPS4, PK1250). Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

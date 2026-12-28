@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a caliper piston press cost online vs on the truck? Live Lang 279-5420 caliper press, Hazet caliper file and caliper hook deals next to Snap-on BTCP500/BTCP2SA and Mac Tools brake pad spreader, turn-in tool and caliper hanger prices read from each maker's own site, with the warranty line from every page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

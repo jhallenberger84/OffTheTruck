@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Buying tools for a mechanic this Christmas? Live tool deals sorted by budget (pliers, sockets, ratchets, bits, batteries, lights, storage), prices checked on the seller's page, plus the return windows at Amazon, ToolNut, KC Tool and Tekton if you guess wrong.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

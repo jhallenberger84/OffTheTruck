@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Live Wera deals (Joker ratcheting wrenches, Zyklop, Kraftform, Click-Torque) with prices checked on the seller's page, a Wera Joker set next to a Mac Tools ratcheting wrench set, and what Wera's warranty says about bits and bit holders.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

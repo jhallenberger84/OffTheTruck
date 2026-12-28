@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Live OBD-II scan tool and other diagnostic deals (code readers, multimeters, thermal cameras), with a Mac Tools list price next to a deal only when that pair is already in our database.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

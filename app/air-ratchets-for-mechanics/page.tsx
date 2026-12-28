@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does an air ratchet cost online vs on the truck? The live Hazet 9021P-2 3/8\" mini air ratchet deal next to Snap-on air ratchets (PTR2505, PTR2500, PTR72, PTR50, PTR838, PTR817, PTR768, PTR778), Matco pneumatic ratchets (MT2835A, MT2834A, MT1857A, MT2815R, MT2854, MT2855R) and Mac Tools air ratchets (ARP525, ARP538, AR154, AR380RH, AR249, AR38RP, MPF59025, MPF59038). Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

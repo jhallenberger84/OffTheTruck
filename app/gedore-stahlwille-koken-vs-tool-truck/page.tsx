@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Are German and Japanese hand tools cheaper than the truck? Six tools (32 mm socket, spark plug socket, 14 mm ratcheting wrench, side cutters, bit ratchet, thin-wall wheel socket) from Gedore, Stahlwille and Koken next to the closest Mac Tools price.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

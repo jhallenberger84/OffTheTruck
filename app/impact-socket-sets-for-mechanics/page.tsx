@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Live impact socket deals (GearWrench, Wera Zyklop Impaktor, Koken) with prices checked on the seller's page, set by set next to Mac Tools impact socket prices, and what each maker says the sockets are made of.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

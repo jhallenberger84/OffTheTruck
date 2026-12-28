@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a Hazet torque wrench cost, including the 5108B-3CT for 1/4 inch hex bits? Live Hazet torque wrench deals at KC Tool next to Snap-on torque screwdrivers and interchangeable-head bodies, Matco torque wrenches and Mac Tools hex torque screwdrivers and torque wrenches. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

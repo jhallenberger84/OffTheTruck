@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is a battery-powered jump starter worth it over a truck jump box? Live Milwaukee M18 HOTSHOT 3841-20 deal prices next to Mac Tools jump starter prices read from mactools.com, with peak amps, battery type and the warranty line from each page, plus the bundle math on the free-battery promo.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

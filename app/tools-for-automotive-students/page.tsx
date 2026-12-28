@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Starting auto tech school? What the Snap-on, Matco, Mac Tools and Tekton student programs really offer (discount, spending cap, minimum order, financing), what schools say a required set costs, and live online hand-tool deals checked on the seller's page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

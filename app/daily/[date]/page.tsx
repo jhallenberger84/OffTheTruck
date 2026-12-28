@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
     title: p.subject,
     description: p.summary,
     alternates: { canonical: `/daily/${p.date}` },
-    openGraph: { type: "article", title: p.subject, description: p.summary, publishedTime: `${p.date}T12:00:00Z` },
+    openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], type: "article", title: p.subject, description: p.summary, publishedTime: `${p.date}T12:00:00Z` },
   };
 }
 

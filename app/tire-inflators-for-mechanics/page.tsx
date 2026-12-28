@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Cordless tire inflator or an air-line inflator gauge? Live Milwaukee M18 2848-20 and DeWALT DCC020IB inflator deals next to Mac Tools inflator gauge prices read from mactools.com, with max PSI, what's in the box and the warranty line from each page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

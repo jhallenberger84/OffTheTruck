@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is a $765 truck wrench set worth it? Live combination, open-end, offset box and ratcheting wrench deals (Capri, Stahlwille, GearWrench, Wera) next to Mac Tools metric wrench set prices read from mactools.com, plus what each warranty says.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a 1000V insulated open end wrench cost? The live Knipex insulated 12 mm open end wrench deal at KC Tool next to Snap-on Industrial 1000V open end wrenches, plus what we found (and didn't) on matcotools.com and mactools.com. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

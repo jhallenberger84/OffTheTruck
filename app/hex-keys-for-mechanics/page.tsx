@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a folding hex key (Allen key) set cost? The live Milwaukee 17-key folding hex key sets (SAE/metric) deal at ToolNut and the Tekton ball end hex key set at Tekton Outlet, next to Matco folding hex key sets and Mac Tools fold-up hex keys. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

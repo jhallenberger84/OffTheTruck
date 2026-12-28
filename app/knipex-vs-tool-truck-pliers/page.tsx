@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Are Knipex pliers worth it over tool truck pliers? Today's live Knipex deals, the closest Mac Tools truck pliers with their prices side by side, and each brand's warranty terms from its own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

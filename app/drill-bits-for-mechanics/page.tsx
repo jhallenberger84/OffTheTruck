@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a drill bit set cost a mechanic? The live Milwaukee SHOCKWAVE RED HELIX Titanium 23-piece drill bit set deal at ToolNut, next to Matco cobalt, Hyper-Step and quick-change drill bit sets and Mac Tools 29 pc cobalt drill bit sets. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

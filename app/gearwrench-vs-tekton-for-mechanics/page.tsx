@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "GearWrench or Tekton? Today's live GearWrench and Tekton deals, prices checked on the seller's own page, a torque wrench next to a Mac Tools truck price, and what each brand's warranty actually says about receipts, torque wrenches and bit sockets.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

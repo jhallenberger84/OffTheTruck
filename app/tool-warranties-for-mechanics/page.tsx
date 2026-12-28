@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Is the tool truck warranty worth the higher price? Each brand's warranty in its own words (Snap-on, Matco, Mac Tools, Tekton, GearWrench, Harbor Freight/Icon, Knipex, Wera, Milwaukee, DeWALT), how a claim actually works, and live online deals from lifetime-warranty brands.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

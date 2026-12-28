@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Live air impact wrench and cordless impact driver deals, with Mac Tools list prices next to them when we already have a checked pair in our database. No guessed truck prices.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

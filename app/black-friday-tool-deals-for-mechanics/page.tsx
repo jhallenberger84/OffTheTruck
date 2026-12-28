@@ -24,7 +24,7 @@ const AFTER_META = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = isBlackFridaySeason() ? BF_META : AFTER_META;
-  return { ...m, alternates: { canonical: PATH }, openGraph: { url: PATH, type: "article", title: m.title, description: m.description } };
+  return { ...m, alternates: { canonical: PATH }, openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article", title: m.title, description: m.description } };
 }
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

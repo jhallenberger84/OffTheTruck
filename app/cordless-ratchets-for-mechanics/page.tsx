@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a cordless ratchet cost on the truck vs online? Snap-on CTR867A, Mac Tools BRS038/MCF510B and Matco MCL1638RB/MCL1638FRSG/MCL1238RAKO prices from each maker's own site, next to Milwaukee M12 and DeWALT ratchets at ToolNut and live cordless ratchet deals, with torque, RPM and the warranty line from every page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What does a cordless heat gun cost online vs on the truck? The live Milwaukee M18 compact heat gun (2688-20) deals next to Snap-on's 18 V CTHG9050 and ET1300 and Mac Tools' propane heat gun and Mini-Ductor II, with temperature, weight, warranty line and the tool-only vs free-battery bundle math. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

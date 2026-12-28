@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Live Milwaukee M18 and DeWALT 20V MAX battery deals with the price per amp-hour worked out, next to the Mac Tools 20V battery price from mactools.com. Sourced warranty terms, no guessed prices.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

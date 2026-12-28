@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "What do lug nut sockets cost online vs on the truck? Live Hazet 903SPC/3 17/19/21 mm set, Hazet 903SLG-17/3 17 mm 3-pack and Koken 14145PM 22 mm thin-wall wheel nut socket deals next to Blue-Point (Snap-on Industrial) wheel flip sockets, Matco thin-wall flip sockets and Mac Tools wheel-protecting and flip lug sockets. Prices read from each seller's own page.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "article" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "article" },
 };
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });

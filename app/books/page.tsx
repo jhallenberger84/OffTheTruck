@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Deals on professional automotive books: ASE test prep, engine performance, electrical, diesel, HVAC, brakes, shop management and service manuals. Amazon price vs. list price, with the date each price was checked.",
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, type: "website" },
+  openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Off the Truck: mechanic tool deals, checked daily" }], url: PATH, type: "website" },
 };
 
 type Book = {
