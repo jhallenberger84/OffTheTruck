@@ -1,6 +1,5 @@
 import postgres from "postgres";
 import seed from "./seed.json";
-import { isBotUserAgent } from "./bot";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -11,6 +10,8 @@ declare global {
   var __ottSql: Sql | undefined;
   // eslint-disable-next-line no-var
   var __ottReady: Promise<void> | undefined;
+  // eslint-disable-next-line no-var
+  var __ottDbFailure: { until: number; error: unknown } | undefined;
 }
 
 export const hasDb = Boolean(url);
@@ -144,28 +145,6 @@ create table if not exists errors (
 `;
 
 
-/** Correct rows flagged as bot only because of an in-app browser UA. Idempotent; does not delete rows. */
-async function reclassifyInAppClicks(sql: Sql): Promise<{ outbound: number; sponsor: number }> {
-  let outbound = 0;
-  let sponsor = 0;
-  const deal = await sql`select id, user_agent from outbound_clicks where is_bot is true and user_agent is not null`;
-  for (const row of deal) {
-    if (!isBotUserAgent(row.user_agent as string | null)) {
-      await sql`update outbound_clicks set is_bot = false where id = ${row.id} and is_bot is true`;
-      outbound++;
-    }
-  }
-  const sp = await sql`select id, user_agent from sponsor_clicks where is_bot is true and user_agent is not null`;
-  for (const row of sp) {
-    if (!isBotUserAgent(row.user_agent as string | null)) {
-      await sql`update sponsor_clicks set is_bot = false where id = ${row.id} and is_bot is true`;
-      sponsor++;
-    }
-  }
-  if (outbound || sponsor) console.log(`[ott] reclassified in-app clicks outbound=${outbound} sponsor=${sponsor}`);
-  return { outbound, sponsor };
-}
-
 async function init(sql: Sql) {
   await sql.unsafe(SCHEMA);
   const [{ n }] = await sql`select count(*)::int as n from entries`;
@@ -183,16 +162,21 @@ async function init(sql: Sql) {
       )} on conflict (slug) do nothing`;
     }
   }
-  await reclassifyInAppClicks(sql);
 }
 
 /** Returns a ready SQL client (schema created and seeded once per instance), or null when no database is configured. */
 export async function db(): Promise<Sql | null> {
   if (!hasDb) return null;
+  const failure = globalThis.__ottDbFailure;
+  if (failure && failure.until > Date.now()) throw failure.error;
   const sql = client();
   if (!globalThis.__ottReady) {
-    globalThis.__ottReady = init(sql).catch((e) => {
+    globalThis.__ottReady = init(sql).then(() => {
+      globalThis.__ottDbFailure = undefined;
+    }).catch((e) => {
       globalThis.__ottReady = undefined;
+      // Avoid reconnecting for every render and error log during an outage.
+      globalThis.__ottDbFailure = { until: Date.now() + 30_000, error: e };
       throw e;
     });
   }
@@ -204,6 +188,8 @@ export async function logError(context: string, err: unknown) {
   const message = err instanceof Error ? `${err.message}` : String(err);
   console.error(`[${context}]`, message);
   try {
+    const code = err && typeof err === "object" && "code" in err ? String((err as { code: unknown }).code) : "";
+    if (code === "53000") globalThis.__ottDbFailure = { until: Date.now() + 30_000, error: err };
     const sql = await db();
     if (sql) await sql`insert into errors (context, message) values (${context}, ${message.slice(0, 2000)})`;
   } catch {

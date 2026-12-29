@@ -17,7 +17,7 @@ function useForm(endpoint: string) {
       setState({ status: "ok", msg: json.message });
       form.reset();
     } catch (err) {
-      setState({ status: "error", msg: err instanceof Error ? err.message : "Something went wrong." });
+      setState({ status: "error", msg: err instanceof Error && !(err instanceof TypeError) ? err.message : "We couldn't submit that right now. Please try again later." });
     }
   }
   return { state, onSubmit };

@@ -12,7 +12,8 @@ import { join } from "node:path";
 // Test 24: show the deal's own product photo (our committed copy only, so it never breaks), linked to /go/<slug>.
 const hasPhoto = (slug: string) => existsSync(join(process.cwd(), "public", "deal-images", `${slug}.jpg`));
 
-export const dynamicParams = false;
+// Allow on-demand regeneration after catalog invalidation; unknown dates still call notFound().
+export const dynamicParams = true;
 export const revalidate = 300;
 export function generateStaticParams() {
   return getDailyPosts().map((p) => ({ date: p.date }));

@@ -1,5 +1,9 @@
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import seed from "./seed.json";
-import { db, logError } from "./db";
+import fallback from "./fallback-deals.json";
+import { DEALS_CACHE_TAG } from "./dealCache";
+import { db, hasDb, logError } from "./db";
 import { brandSlug } from "./site";
 
 export type Deal = {
@@ -54,7 +58,14 @@ function normalize(r: Record<string, unknown>): Deal {
   };
 }
 
-const seedDeals: Deal[] = (seed as Record<string, unknown>[]).map(normalize);
+// Dec 29, 2026 snapshot, including expired deals so old outbound links still work.
+const fallbackDeals: Deal[] = (fallback as Record<string, unknown>[]).map(normalize);
+const fallbackBySlug = new Map(fallbackDeals.map((d) => [d.slug, d]));
+
+function liveDeals(deals: Deal[]): Deal[] {
+  const now = Date.now();
+  return deals.filter((d) => (d.status ?? "active") === "active" && (!d.expires_at || new Date(d.expires_at).getTime() > now));
+}
 
 const DAY = 86_400_000;
 export const NEW_DAYS = 7;
@@ -103,30 +114,61 @@ export function lastUpdated(deals: Deal[]) {
   return deals.reduce<string | null>((m, d) => (!m || d.checked_at > m ? d.checked_at : m), null);
 }
 
-export async function getActiveDeals(): Promise<Deal[]> {
-  try {
-    const sql = await db();
-    if (sql) {
-      const rows = await sql`select * from entries where status = 'active' and (expires_at is null or expires_at > now())`;
-      return rows.map((r) => normalize(r)).sort(ranker());
-    }
-  } catch (e) {
-    await logError("getActiveDeals", e);
+const catalogState = () => (globalThis.__ottCatalog ??= {});
+
+function loadCatalog(): Promise<Deal[] | null> {
+  const state = catalogState();
+  if (state.failedUntil && state.failedUntil > Date.now()) {
+    return Promise.reject(new CatalogUnavailable());
   }
-  return [...seedDeals].sort(ranker());
+  if (!state.pending) {
+    const pending = (async () => {
+      const sql = await db();
+      if (!sql) return null;
+      // One shared snapshot serves active listings and old links to expired deals.
+      const rows = await sql`select * from entries order by id`;
+      state.failedUntil = undefined;
+      return rows.map((r) => normalize(r));
+    })().catch((e) => {
+      state.failedUntil = Date.now() + 60_000;
+      throw e;
+    }).finally(() => {
+      if (state.pending === pending) state.pending = undefined;
+    });
+    state.pending = pending;
+  }
+  return state.pending as Promise<Deal[] | null>;
+}
+
+class CatalogUnavailable extends Error {
+  constructor() {
+    super("Deal catalog temporarily unavailable");
+  }
+}
+
+const cachedCatalog = unstable_cache(loadCatalog, ["ott-deal-catalog-v1"], {
+  revalidate: 3600,
+  tags: [DEALS_CACHE_TAG],
+});
+
+const readCatalog = cache(async (): Promise<Deal[]> => {
+  try {
+    return (await cachedCatalog()) ?? fallbackDeals;
+  } catch (e) {
+    if (!(e instanceof CatalogUnavailable)) await logError("getDealCatalog", e);
+    return fallbackDeals;
+  }
+});
+
+export async function getActiveDeals(): Promise<Deal[]> {
+  const deals = hasDb ? await readCatalog() : fallbackDeals;
+  return liveDeals(deals).sort(ranker());
 }
 
 export async function getDealBySlug(slug: string): Promise<Deal | null> {
-  try {
-    const sql = await db();
-    if (sql) {
-      const [r] = await sql`select * from entries where slug = ${slug} limit 1`;
-      return r ? normalize(r) : null;
-    }
-  } catch (e) {
-    await logError("getDealBySlug", e);
-  }
-  return seedDeals.find((d) => d.slug === slug) ?? null;
+  const deals = hasDb ? await readCatalog() : fallbackDeals;
+  const d = deals === fallbackDeals ? fallbackBySlug.get(slug) : deals.find((x) => x.slug === slug);
+  return d ? { ...d } : null;
 }
 
 export function brandsOf(deals: Deal[]) {

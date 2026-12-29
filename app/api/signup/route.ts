@@ -38,6 +38,6 @@ export async function POST(req: Request) {
   } catch (e) {
     await logError("signup.db", e);
   }
-  if (!resendOk && !dbOk) return NextResponse.json({ error: "Couldn't add you right now. Please try again in a minute." }, { status: 503 });
+  if (!resendOk && !dbOk) return NextResponse.json({ error: "Email signups are temporarily unavailable. Please try again later. You can still browse all the deals in the meantime." }, { status: 503 });
   return NextResponse.json({ ok: true, message: "You're on the list. First email lands tomorrow morning." });
 }

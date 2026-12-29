@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
+import { SPONSOR_CACHE_TAG } from "@/lib/dealCache";
 import { db } from "@/lib/db";
 import { isAdmin, noDb, unauthorized } from "@/lib/admin";
 import { readBody } from "@/lib/http";
@@ -46,6 +48,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "week_start (YYYY-MM-DD), sponsor_name, and url are required" }, { status: 400 });
   const [w] = await sql`insert into sponsor_weeks (week_start, sponsor_name, headline, url, price_cents)
     values (${String(b.week_start)}, ${String(b.sponsor_name)}, ${b.headline ? String(b.headline) : null}, ${String(b.url)}, ${Number(b.price_cents) || SPONSOR_PRICE_PER_WEEK * 100}) returning *`;
+  revalidateTag(SPONSOR_CACHE_TAG);
   return NextResponse.json({ ok: true, week: w });
 }
 
@@ -56,5 +59,6 @@ export async function PATCH(req: Request) {
   const b = await readBody(req);
   if (!["booked", "live", "done", "cancelled"].includes(String(b.status))) return NextResponse.json({ error: "status must be booked, live, done, or cancelled" }, { status: 400 });
   const [w] = await sql`update sponsor_weeks set status = ${String(b.status)} where id = ${Number(b.id)} returning *`;
+  if (w) revalidateTag(SPONSOR_CACHE_TAG);
   return w ? NextResponse.json({ ok: true, week: w }) : NextResponse.json({ error: "not found" }, { status: 404 });
 }

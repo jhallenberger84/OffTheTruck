@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { invalidateDeals } from "@/lib/dealCache";
 import { db } from "@/lib/db";
 import { isAdmin, noDb, unauthorized } from "@/lib/admin";
 import { readBody } from "@/lib/http";
@@ -31,6 +32,10 @@ export async function POST(req: Request) {
   const c = cleanDeal(merged);
   if (!c.ok) return NextResponse.json({ error: `can't approve yet: ${c.error}. Pass the missing fields in "deal".` }, { status: 400 });
   const [entry] = await sql`insert into entries ${sql(c.value as never)} returning id, slug`;
-  await sql`update submissions set status = 'approved', entry_id = ${entry.id}, reviewed_at = now() where id = ${id}`;
+  try {
+    await sql`update submissions set status = 'approved', entry_id = ${entry.id}, reviewed_at = now() where id = ${id}`;
+  } finally {
+    invalidateDeals();
+  }
   return NextResponse.json({ ok: true, id, entry });
 }

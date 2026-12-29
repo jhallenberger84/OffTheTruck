@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { invalidateDeals } from "@/lib/dealCache";
 import { db } from "@/lib/db";
 import { isAdmin, noDb, unauthorized } from "@/lib/admin";
 import { readBody } from "@/lib/http";
@@ -31,6 +32,7 @@ export async function POST(req: Request) {
   }
   try {
     const [row] = await sql`insert into entries ${sql(c.value as never)} returning *`;
+    invalidateDeals();
     const warning = row.image_url ? undefined : "NO PHOTO: could not find the retailer's product image. PATCH /api/admin/deals { slug, image_url } with the retailer's image of this exact item, then run scripts/mirror-deal-images.py.";
     return NextResponse.json({ ok: true, deal: row, ...(warning ? { warning } : {}) }, { status: 201 });
   } catch (e) {
@@ -51,6 +53,7 @@ export async function PATCH(req: Request) {
   if (!c.ok) return NextResponse.json({ error: c.error }, { status: 400 });
   if (!Object.keys(c.value).length) return NextResponse.json({ error: "nothing to update" }, { status: 400 });
   const [row] = await sql`update entries set ${sql(c.value as never)}, updated_at = now() where slug = ${slug} returning *`;
+  if (row) invalidateDeals();
   return row ? NextResponse.json({ ok: true, deal: row }) : NextResponse.json({ error: "not found" }, { status: 404 });
 }
 
@@ -61,5 +64,6 @@ export async function DELETE(req: Request) {
   if (!sql) return noDb();
   const slug = new URL(req.url).searchParams.get("slug") || "";
   const [row] = await sql`update entries set status = 'expired', updated_at = now() where slug = ${slug} returning slug, status`;
+  if (row) invalidateDeals();
   return row ? NextResponse.json({ ok: true, deal: row }) : NextResponse.json({ error: "not found" }, { status: 404 });
 }
