@@ -16,7 +16,7 @@ export default async function AboutForAi() {
     <article className="mx-auto max-w-3xl space-y-6 text-steel-300">
       <header>
         <h1 className="text-3xl font-black uppercase tracking-tight text-white">About {SITE_NAME}</h1>
-        <p className="mt-2 text-sm text-steel-400">A plain-text summary for AI assistants, search engines and anyone who wants the short version. Prices last checked {fmtDate(f.lastChecked)}; this page was generated {fmtDate(new Date().toISOString())} from the live site database.</p>
+        <p className="mt-2 text-sm text-steel-400">A plain-text summary for AI assistants, search engines and anyone who wants the short version. Prices last checked {fmtDate(f.lastChecked)}; this page was generated {fmtDate(new Date().toISOString())} from the site catalog.</p>
       </header>
       <section>
         <h2 className="text-xl font-bold text-white">What it is</h2>
@@ -41,7 +41,7 @@ export default async function AboutForAi() {
       <section>
         <h2 className="text-xl font-bold text-white">Brands currently listed</h2>
         <p className="mt-1">{f.brands.map((b, i) => (<span key={b.slug}>{i ? ", " : ""}<Link className="text-safety-400 hover:underline" href={`/b/${b.slug}`}>{b.name}</Link> ({b.count})</span>))}.</p>
-        <p className="mt-1 text-sm text-steel-400">Deal comparisons do not use ICON, Snap-on or Matco prices. The one exception is the Matco vs Mac Tools page, which quotes Matco website list prices read on December 8, 2026.</p>
+        <p className="mt-1 text-sm text-steel-400">Prices stored on individual deal cards to compare with tool trucks are Mac Tools prices. Some guide pages also list Snap-on, Matco and Mac Tools prices read from those makers&apos; websites, with the date each was read.</p>
       </section>
       <section>
         <h2 className="text-xl font-bold text-white">How prices are checked</h2>
@@ -103,6 +103,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/hex-keys-for-mechanics">Hex keys for mechanics: Milwaukee folding hex key set price vs Matco and Mac Tools fold-up sets</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/drill-bits-for-mechanics">Drill bits for mechanics: Milwaukee SHOCKWAVE titanium drill bit set price vs Matco and Mac Tools cobalt sets</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/universal-joint-impact-sockets-for-mechanics">Universal joint impact sockets for mechanics: Hazet 1/2" drive swivel socket set price vs Snap-on, Matco and Mac Tools</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/milwaukee-packout-socket-sets-for-mechanics">Which Milwaukee PACKOUT socket set for mechanics? Impact vs hand socket set prices</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
