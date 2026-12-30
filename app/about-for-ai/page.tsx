@@ -104,6 +104,7 @@ export default async function AboutForAi() {
           <li><Link className="text-safety-400 hover:underline" href="/drill-bits-for-mechanics">Drill bits for mechanics: Milwaukee SHOCKWAVE titanium drill bit set price vs Matco and Mac Tools cobalt sets</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/universal-joint-impact-sockets-for-mechanics">Universal joint impact sockets for mechanics: Hazet 1/2" drive swivel socket set price vs Snap-on, Matco and Mac Tools</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/milwaukee-packout-socket-sets-for-mechanics">Which Milwaukee PACKOUT socket set for mechanics? Impact vs hand socket set prices</Link></li>
+          <li><Link className="text-safety-400 hover:underline" href="/adjustable-wrenches-for-mechanics">Adjustable wrenches for mechanics: how much to spend vs Snap-on, Matco and Mac</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/tool-truck-payment-calculator">Tool truck payment calculator: weeks to pay off, total paid, gap vs online</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/vs">Truck price vs. online pairs, one page per pair</Link></li>
           <li><Link className="text-safety-400 hover:underline" href="/books">Books for auto techs: deals on professional automotive books</Link></li>
