@@ -19,6 +19,14 @@ export function SignupBlock({ source }: { source: string }) {
             <li>• No spam, unsubscribe anytime</li>
           </ul>
           <SignupForm source={source} cta="Send me the 5 deals" />
+          {!source.startsWith("daily") && (
+            <p className="mt-3 text-sm text-steel-300">
+              Want to see one first?{" "}
+              <a href="/daily" className="font-semibold text-safety-400 underline underline-offset-2 hover:text-safety-300">
+                Read the latest daily list →
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>
