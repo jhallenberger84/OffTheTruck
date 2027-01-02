@@ -39,6 +39,9 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
   const postSlugs = new Set(p.deals.map((d) => d.slug));
   const allLive = await getActiveDeals().catch(() => []);
   const liveNow = allLive.filter((d) => !postSlugs.has(d.slug)).slice(0, 6);
+  // Test 43: older posts show whether each archived deal is still listed, with its current price.
+  const isOlder = !!latest && latest.date !== p.date;
+  const liveBySlug = new Map(allLive.map((d) => [d.slug, d]));
   return (
     <article className="mx-auto max-w-2xl">
       <p className="text-xs font-bold uppercase tracking-widest text-steel-400">
@@ -97,6 +100,34 @@ export default async function DailyPostPage({ params }: { params: Promise<{ date
                 Save {usd(d.list_price - d.sale_price)} ({Math.round(((d.list_price - d.sale_price) / d.list_price) * 100)}% off)
               </p>
             ) : null}
+            {isOlder && allLive.length > 0 && (() => {
+              const current = liveBySlug.get(d.slug);
+              if (current) {
+                const checkedDay = new Date(current.checked_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" });
+                return (
+                  <p data-daily-current="live" className="mt-2 rounded-md border border-green-500/40 bg-shop-950 px-3 py-2 text-sm text-steel-300">
+                    <span className="font-bold text-green-400">Still on our live deals list.</span>{" "}
+                    Latest listed price: <span className="font-mono font-bold text-white">{usd(current.sale_price)}</span> at {current.retailer} (checked {checkedDay}).
+                  </p>
+                );
+              }
+              const alternatives = allLive.filter((x) => !postSlugs.has(x.slug));
+              const title = d.title.toLowerCase();
+              const alt = alternatives.find((x) => title.startsWith(x.brand.toLowerCase() + " ")) || alternatives[0];
+              return (
+                <div data-daily-current="ended" className="mt-2 rounded-md border border-shop-600 bg-shop-950 px-3 py-2 text-sm text-steel-300">
+                  <p className="font-bold text-amber-300">This deal is no longer on our live deals list.</p>
+                  {alt && (
+                    <p className="mt-1">
+                      On sale now:{" "}
+                      <a href={`/go/${alt.slug}`} rel="sponsored nofollow noopener" target="_blank" className="font-semibold text-safety-400 underline underline-offset-2 hover:text-safety-300">
+                        {alt.title}, {usd(alt.sale_price)} at {alt.retailer} →
+                      </a>
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
             <p className="mt-1 text-xs text-steel-400">Prices checked {new Date(d.checked_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })} CT. They can change fast.</p>
             <a href={`/go/${d.slug}`} rel="sponsored nofollow noopener" target="_blank" className="mt-3 block w-full rounded-md bg-safety-500 px-3 py-2 text-center text-sm font-bold text-black hover:bg-safety-400">Check price at {d.retailer} →</a>
           </div>
